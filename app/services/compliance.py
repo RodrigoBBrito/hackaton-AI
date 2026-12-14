@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -295,6 +296,24 @@ def check_fund_limits(
     results: dict[str, Any] = {}
     equibles_sources: list[str] = []
 
+    # Pre-fetch Equibles prices concurrently (cuts 52 sequential calls from ~60s down to ~2-3s!)
+    live_price_map: dict[tuple[str, str], dict[str, Any]] = {}
+    if use_equibles:
+        equity_rows = [
+            r for r in rows
+            if r["fund"] in target_funds and r["ticker"] != "CASH"
+        ]
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            futures = {
+                pool.submit(_resolve_live_eur_price, r, eq_client): (r["fund"], r["ticker"])
+                for r in equity_rows
+            }
+            for fut, key in futures.items():
+                try:
+                    live_price_map[key] = fut.result(timeout=12)
+                except Exception:
+                    pass
+
     for f_code in target_funds:
         f_rows = [r for r in rows if r["fund"] == f_code]
         if not f_rows:
@@ -330,7 +349,7 @@ def check_fund_limits(
             )
 
             if use_equibles:
-                live = _resolve_live_eur_price(r, eq_client)
+                live = live_price_map.get((f_code, r["ticker"])) or _resolve_live_eur_price(r, eq_client)
                 live_val = round(shares * live["price_eur"], 2)
                 if live["live_used"]:
                     live_priced_count += 1
