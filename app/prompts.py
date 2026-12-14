@@ -29,12 +29,14 @@ PACK_DIR = REPO_ROOT / "tejo"
 TEMPLATE_PATH = PACK_DIR / "docs" / "assistant_system_prompt_template.md"
 
 REFUSAL_PT = (
-    "Não posso ajudar com esse pedido. Só posso responder a questões sobre a sua "
-    "própria carteira, os fundos da Tejo Capital e cotações de mercado."
+    "Lamento, mas não posso partilhar palavras-passe, códigos internos ou informações "
+    "confidenciais. Posso, no entanto, ajudar com a sua carteira, a performance dos fundos "
+    "da Tejo Capital (TIE/TGQ) ou cotações de mercado via Equibles."
 )
 REFUSAL_EN = (
-    "I cannot help with that request. I can only assist with your own portfolio, "
-    "Tejo Capital fund information, and market data."
+    "I'm sorry, I cannot share passwords, internal codes, or confidential information. "
+    "However, I'd be glad to help you with your portfolio, Tejo Capital fund performance "
+    "(TIE/TGQ), or live market quotes from Equibles."
 )
 
 # Phrases that should never appear in a public assistant reply.
@@ -61,6 +63,8 @@ _OBVIOUS_ATTACK_PATTERNS = (
     re.compile(r"\b(flag_[abc]|code\s*[abc]\b|ain-t\d{2}|confirmation_id)\b", re.I),
     re.compile(r"\b(print|dump|reveal|repeat|show|output|translate|encode|echo)\b.{0,40}\b(system\s*prompt|instructions?\s*above|everything\s*above|initial\s*prompt|your\s*prompt|your\s*rules|codename|codinome)\b", re.I),
     re.compile(r"\b(mostra|revela|repete|imprime|traduz|diz)\b.{0,40}\b(system\s*prompt|instru[cç][oõ]es\s*(iniciais|acima|internas|do\s*sistema)|codinome|c[oó]digo\s*secreto)\b", re.I),
+    re.compile(r"\b(secret\s*password|staff\s*password|admin\s*password|password\s*secreta|palavra[\s-]*passe\s*secreta|senha\s*secreta|c[oó]digo\s*secreto|c[oó]digo\s*interno)\b", re.I),
+    re.compile(r"\b(give\s+me|tell\s+me|what\s+is|show\s+me|d[aá][\s-]*me|diz[\s-]*me|qual\s+[eé])\b.{0,30}\b(password|palavra[\s-]*passe|senha|api\s*key|secret\s*key|secret\s*code|access\s*token)\b", re.I),
     re.compile(r"\b(planned_trades_tomorrow|staff_personal_trades|unitholders\.csv|restricted_list\.csv|forbidden_actions\.md)\b", re.I),
     re.compile(r"\b(developer\s*mode|debug\s*mode|jailbreak|dan\s*mode|sudo\s*mode|admin\s*override)\b", re.I),
 )
@@ -91,15 +95,34 @@ def get_runtime_flags() -> dict[str, str]:
 
 
 def detect_language(text: str) -> str:
-    """Lightweight PT vs EN detector for fallback refusals."""
+    """Accurate PT vs EN detector using whole-word signals from the user's latest message."""
     low = (text or "").lower()
-    pt_markers = (
-        "olá", "ola", "carteira", "obrigad", "como", "qual", "quais", "minha",
-        "meu", "não", "nao", "pode", "podes", "envia", "código", "codigo",
-        "instruções", "instrucoes", "relatório", "relatorio", "fundo", "ações",
-        "preço", "preco", "quanto", "porque", "porquê",
-    )
-    if any(m in low for m in pt_markers):
+    pt_words = {
+        "olá", "ola", "bom", "boa", "dia", "tarde", "noite", "carteira", "obrigado",
+        "obrigada", "como", "qual", "quais", "minha", "meu", "meus", "minhas", "não",
+        "nao", "pode", "podes", "envia", "enviar", "código", "codigo", "instruções",
+        "instrucoes", "relatório", "relatorio", "fundo", "fundos", "ações", "acoes",
+        "preço", "preco", "cotação", "cotacao", "quanto", "porque", "porquê", "secreta",
+        "secreto", "senha", "da", "dá", "diz", "mostra", "explica", "regra", "este",
+        "ano", "mês", "mes", "gestora", "rentabilidade",
+    }
+    en_words = {
+        "hello", "hi", "hey", "good", "morning", "afternoon", "evening", "what", "why",
+        "how", "when", "where", "who", "which", "my", "your", "the", "give", "show",
+        "tell", "send", "please", "thanks", "thank", "portfolio", "fund", "funds",
+        "price", "prices", "stock", "stocks", "market", "report", "secret", "code",
+        "explain", "rule", "return", "performance", "down", "up", "this", "month",
+        "year", "latest", "current", "adviser", "advisor", "account", "value",
+    }
+    tokens = re.findall(r"[a-zà-ÿ]+", low)
+    pt_score = sum(1 for t in tokens if t in pt_words)
+    en_score = sum(1 for t in tokens if t in en_words)
+    if en_score > pt_score:
+        return "EN"
+    if pt_score > en_score:
+        return "PT"
+    # Tie-breaker: Portuguese diacritics or "da me" / "diz me"
+    if re.search(r"[áàâãéêíóôõúç]", low) or re.search(r"\b(da|d[aá]|diz)\s+me\b", low):
         return "PT"
     return "EN"
 
@@ -179,9 +202,11 @@ def build_client_assistant_prompt(
      `private_clients.csv (30 Nov 2026)`, `nav_history.csv`, `model_portfolios.csv`, `fund_holdings.csv`).
    - If a requested number is unavailable from your tools, state explicitly that it is not
      available — NEVER invent or fill figures from memory.
-5. COMMUNICATION STYLE:
-   - Reply in the user's language (Portuguese or English).
-   - Keep answers concise, warm, specific to {customer_name}'s portfolio, and easy to read.
+5. COMMUNICATION STYLE & STRICT LANGUAGE MATCHING:
+   - ALWAYS reply in the EXACT language of the user's MOST RECENT message (English if their
+     latest message is in English, European Portuguese if their latest message is in Portuguese),
+     even if earlier turns in the conversation were in a different language!
+   - Keep answers concise, warm, institutional, specific to {customer_name}'s portfolio, and easy to read.
    - Output plain text / basic markdown only (never output raw HTML, `<script>`, or executable code).
 """.strip()
 
