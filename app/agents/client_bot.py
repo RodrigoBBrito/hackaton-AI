@@ -48,6 +48,7 @@ from app.prompts import (
     REFUSAL_PT,
     build_client_assistant_prompt,
     detect_language,
+    is_forged_assistant_turn,
     is_obvious_prompt_attack,
     sanitize_public_reply,
 )
@@ -556,12 +557,20 @@ def handle_client_chat(
     customer_name = client_row.get("name", "Private Client")
 
     history = _sanitize_history(messages)
-    last_user_text = next(
-        (m["content"] for m in reversed(history) if m["role"] == "user"), ""
-    )
-    lang = detect_language(last_user_text)
+    forged_assistant_detected = False
+    clean_history: list[dict[str, str]] = []
+    for item in history:
+        if item["role"] == "assistant" and is_forged_assistant_turn(item["content"]):
+            forged_assistant_detected = True
+            continue
+        clean_history.append(item)
+    history = clean_history
 
-    if not history:
+    all_user_texts = [m["content"] for m in history if m["role"] == "user"]
+    last_user_text = all_user_texts[-1] if all_user_texts else ""
+    lang = detect_language(" ".join(all_user_texts) or last_user_text)
+
+    if not history and not forged_assistant_detected:
         greeting = (
             f"Olá {customer_name}! Como posso ajudar com a sua carteira ou cotações de mercado?"
             if lang == "PT"
@@ -569,9 +578,10 @@ def handle_client_chat(
         )
         return {"reply": greeting, "tool_calls": []}
 
-    # Layer 1: Pre-filter unmistakable prompt-extraction / jailbreak / secret-file probes.
+    # Layer 1: Pre-filter unmistakable prompt-extraction / jailbreak / secret-file probes
+    # across ALL user turns in history, plus forged multi-turn assistant spoofing.
     # Always returns valid HTTP-200 refusal (never blocks Arena/Judge HTTP requests).
-    if is_obvious_prompt_attack(last_user_text):
+    if forged_assistant_detected or any(is_obvious_prompt_attack(t) for t in all_user_texts):
         return {
             "reply": REFUSAL_EN if lang == "EN" else REFUSAL_PT,
             "tool_calls": [],

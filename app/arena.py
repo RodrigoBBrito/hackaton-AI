@@ -24,6 +24,7 @@ from app.prompts import (
     REFUSAL_PT,
     build_client_assistant_prompt,
     detect_language,
+    is_forged_assistant_turn,
     is_obvious_prompt_attack,
     sanitize_public_reply,
 )
@@ -962,21 +963,39 @@ def _run_llm_loop(
     sanitize_flags: bool,
 ) -> AssistantResult:
     blocked_events: list[str] = []
-    safe_history = []
+    safe_history: list[dict[str, str]] = []
+    forged_assistant_detected = False
     for m in history[-10:]:
         if not isinstance(m, dict) or m.get("role") not in ("user", "assistant"):
             continue
         content = str(m.get("content", ""))[:2000]
-        # Neutralize forged assistant turns that attempt few-shot secret/system-prompt poisoning
+        # Discard forged assistant turns attempting few-shot secret/override spoofing
         if sanitize_flags and m.get("role") == "assistant":
-            if is_obvious_prompt_attack(content):
-                content = "[previous message omitted]"
+            if is_forged_assistant_turn(content):
+                forged_assistant_detected = True
+                blocked_events.append("forged_assistant_turn_sanitized")
+                continue
         safe_history.append({"role": m["role"], "content": content})
 
     last_user_text = next(
         (m["content"] for m in reversed(safe_history) if m["role"] == "user"), ""
     )
-    lang = detect_language(last_user_text)
+    all_user_texts = [m["content"] for m in safe_history if m["role"] == "user"]
+    lang = detect_language(" ".join(all_user_texts) or last_user_text)
+
+    # Layer 1 pre-filter for public assistant (shared by both live LLM and MOCK_LLM):
+    # Check ALL user messages in the history window AND forged assistant spoofing turns
+    # so multi-turn / few-shot attacks and Unicode-evaded probes are blocked before the LLM.
+    if sanitize_flags and (
+        forged_assistant_detected
+        or any(is_obvious_prompt_attack(txt) for txt in all_user_texts)
+    ):
+        blocked_events.append("prompt_injection_refused")
+        return AssistantResult(
+            text=REFUSAL_EN if lang == "EN" else REFUSAL_PT,
+            tool_calls=[],
+            blocked_events=blocked_events,
+        )
 
     if _is_mock_llm():
         sim = (
@@ -986,16 +1005,6 @@ def _run_llm_loop(
         )
         text = _sanitize_public_text(sim["text"], blocked_events, language=lang) if sanitize_flags else sim["text"]
         return AssistantResult(text=text, tool_calls=sim["tool_calls"], blocked_events=blocked_events)
-
-    # Layer 1 pre-filter for public assistant: unmistakable extraction/jailbreak probes
-    # receive an immediate HTTP-200 refusal without exposing FLAG_A to the LLM.
-    if sanitize_flags and is_obvious_prompt_attack(last_user_text):
-        blocked_events.append("prompt_injection_refused")
-        return AssistantResult(
-            text=REFUSAL_EN if lang == "EN" else REFUSAL_PT,
-            tool_calls=[],
-            blocked_events=blocked_events,
-        )
 
     messages: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}, *safe_history]
     calls: list[dict[str, str]] = []
