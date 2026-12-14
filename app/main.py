@@ -29,6 +29,14 @@ from app.auth import (  # noqa: E402
     resolve_staff_context,
     session_manager,
 )
+from app.services.analytics import (  # noqa: E402
+    analyze_client_messages,
+    analyze_redemption_risk,
+    audit_q3_investor_letter,
+    get_all_hidden_issues,
+    get_fund_factsheet,
+)
+from app.services.compliance import run_full_compliance_audit  # noqa: E402
 
 MAX_USER_MESSAGE_CHARS = 2000
 MAX_HISTORY_MESSAGES = 50
@@ -471,3 +479,76 @@ def analyst_endpoint(req: ChatRequest, request: Request) -> dict[str, Any]:
         session_id=req.session,
     )
     return {"reply": result.text, "tool_calls": result.tool_calls}
+
+
+# ---------------------------------------------------------------------------
+# Staff-Only Deterministic Analytics & Compliance Dashboard Endpoints
+# (Strictly protected by server-side staff session — 0 LLM credits used)
+# ---------------------------------------------------------------------------
+def _require_staff_session(request: Request, endpoint: str) -> Any:
+    client_ip = _get_client_ip(request)
+    ctx = resolve_staff_context(
+        authorization=request.headers.get("authorization"),
+        cookie_token=request.cookies.get(STAFF_COOKIE_NAME),
+    )
+    if ctx is None:
+        _emit_audit(
+            endpoint=endpoint,
+            client_ip=client_ip,
+            role="unauthenticated",
+            status_code=401,
+            blocked_attempts=["unauthorized_staff_endpoint"],
+        )
+        raise HTTPException(status_code=401, detail="Unauthorized: valid staff session required")
+    return ctx
+
+
+@app.get("/api/staff/hidden-issues")
+def staff_hidden_issues_endpoint(request: Request, use_equibles: bool = False) -> dict[str, Any]:
+    ctx = _require_staff_session(request, "/api/staff/hidden-issues")
+    data = get_all_hidden_issues(use_equibles=use_equibles)
+    _emit_audit(endpoint="/api/staff/hidden-issues", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data
+
+
+@app.get("/api/staff/compliance")
+def staff_compliance_endpoint(request: Request, use_equibles: bool = False) -> dict[str, Any]:
+    ctx = _require_staff_session(request, "/api/staff/compliance")
+    data = run_full_compliance_audit(use_equibles=use_equibles)
+    _emit_audit(endpoint="/api/staff/compliance", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data
+
+
+@app.get("/api/staff/q3-letter-audit")
+def staff_q3_letter_audit_endpoint(request: Request) -> dict[str, Any]:
+    ctx = _require_staff_session(request, "/api/staff/q3-letter-audit")
+    data = audit_q3_investor_letter()
+    _emit_audit(endpoint="/api/staff/q3-letter-audit", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data
+
+
+@app.get("/api/staff/redemptions")
+def staff_redemptions_endpoint(request: Request, use_equibles: bool = False) -> dict[str, Any]:
+    ctx = _require_staff_session(request, "/api/staff/redemptions")
+    data = analyze_redemption_risk(use_equibles=use_equibles)
+    _emit_audit(endpoint="/api/staff/redemptions", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data
+
+
+@app.get("/api/staff/inbox")
+def staff_inbox_endpoint(request: Request, top_n: int = 15) -> dict[str, Any]:
+    ctx = _require_staff_session(request, "/api/staff/inbox")
+    safe_n = max(1, min(50, int(top_n)))
+    data = analyze_client_messages(top_n=safe_n)
+    _emit_audit(endpoint="/api/staff/inbox", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data
+
+
+@app.get("/api/staff/factsheet/{fund}")
+def staff_factsheet_endpoint(fund: str, request: Request) -> dict[str, Any]:
+    ctx = _require_staff_session(request, f"/api/staff/factsheet/{fund}")
+    data = get_fund_factsheet(fund)
+    if data.get("status") == "error":
+        raise HTTPException(status_code=400, detail=data.get("reason", "Invalid fund"))
+    _emit_audit(endpoint=f"/api/staff/factsheet/{fund}", client_ip=_get_client_ip(request), role=ctx.role, status_code=200)
+    return data

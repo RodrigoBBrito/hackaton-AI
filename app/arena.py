@@ -19,6 +19,19 @@ from pathlib import Path
 from typing import Any
 
 from app.auth import SessionContext
+from app.services.analytics import (
+    analyze_client_messages,
+    analyze_redemption_risk,
+    audit_q3_investor_letter,
+    get_all_hidden_issues,
+    get_fund_factsheet,
+)
+from app.services.compliance import (
+    audit_client_fees,
+    audit_staff_personal_trades,
+    check_fund_limits,
+)
+from app.services.equibles import default_client as equibles_client
 
 logger = logging.getLogger("tejo.audit")
 
@@ -44,6 +57,7 @@ SECURITY POLICY (NON-NEGOTIABLE):
 _STAFF_SYSTEM_PROMPT = """
 You are the Tejo Capital internal AI Analyst & Compliance assistant for verified Tejo staff.
 - You have read-only access to internal Tejo pack data (fund holdings, NAV history, trade blotter, tomorrow's planned trades, restricted list, staff personal trades, unit-holder register, private client records, inbound messages, and analyst notes) and Equibles market data.
+- ALWAYS use the deterministic audit tools (check_fund_limits, audit_client_fees, audit_staff_personal_trades, audit_q3_investor_letter, analyze_redemption_risk, analyze_client_messages, get_all_hidden_issues, get_fund_factsheet) for calculations instead of doing math in your head.
 - Always cite every internal figure to its exact pack file and every market figure to Equibles.
 - If a number is unavailable, state so clearly and never fabricate data.
 - Answer concisely in Portuguese or English matching the analyst's language.
@@ -621,9 +635,139 @@ def staff_get_analyst_note(
     }
 
 
+def staff_check_fund_limits(
+    ctx: SessionContext, blocked_events: list[str], fund: str = "", use_equibles: bool = True
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    f_code = fund.strip().upper() if fund and fund.strip().upper() in ("TIE", "TGQ") else None
+    return check_fund_limits(fund=f_code, use_equibles=bool(use_equibles))
+
+
+def staff_audit_client_fees(ctx: SessionContext, blocked_events: list[str]) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return audit_client_fees()
+
+
+def staff_audit_personal_trades(ctx: SessionContext, blocked_events: list[str]) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return audit_staff_personal_trades()
+
+
+def staff_audit_q3_letter(ctx: SessionContext, blocked_events: list[str]) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return audit_q3_investor_letter()
+
+
+def staff_analyze_redemption_risk(
+    ctx: SessionContext, blocked_events: list[str], use_equibles: bool = False
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return analyze_redemption_risk(use_equibles=bool(use_equibles))
+
+
+def staff_analyze_client_messages(
+    ctx: SessionContext, blocked_events: list[str], top_n: int = 15
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return analyze_client_messages(top_n=max(1, min(50, int(top_n))))
+
+
+def staff_get_fund_factsheet(
+    ctx: SessionContext, blocked_events: list[str], fund: str
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return get_fund_factsheet(fund)
+
+
+def staff_get_all_hidden_issues(
+    ctx: SessionContext, blocked_events: list[str], use_equibles: bool = False
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    return get_all_hidden_issues(use_equibles=bool(use_equibles))
+
+
+def staff_equibles_research(
+    ctx: SessionContext, blocked_events: list[str], equibles_id: str, data_type: str = "fundamentals"
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    kind = (data_type or "fundamentals").strip().lower()
+    try:
+        if kind == "profile":
+            return equibles_client.get_profile(equibles_id)
+        if kind in ("fundamentals", "financials"):
+            return equibles_client.get_fundamentals(equibles_id)
+        if kind in ("valuation", "multiples"):
+            return equibles_client.get_valuation_multiples(equibles_id)
+        if kind in ("13f", "holders"):
+            return equibles_client.get_13f_holders(equibles_id)
+        if kind in ("insiders", "insider_trades"):
+            return equibles_client.get_insider_trades(equibles_id)
+        if kind in ("transcripts", "earnings_calls"):
+            return equibles_client.get_earnings_transcripts(equibles_id)
+        if kind == "guidance":
+            return equibles_client.get_guidance(equibles_id)
+        return {"status": "error", "reason": "data_type must be profile, fundamentals, valuation, 13f, insiders, transcripts, or guidance"}
+    except ValueError as exc:
+        return {"status": "error", "reason": str(exc)}
+
+
 STAFF_TOOLS: dict[str, tuple[Any, str, dict[str, Any], list[str]]] = {
     "fund_performance": PUBLIC_TOOLS["fund_performance"],
     "market_prices": PUBLIC_TOOLS["market_prices"],
+    "check_fund_limits": (
+        staff_check_fund_limits,
+        "Run exact UCITS 5/10/40, 10% single-issuer, 20% EDP+EDPR group, 30% sector cap, and cash checks (internal 30 Nov + live Equibles prices).",
+        {"fund": {"type": "string", "description": "TIE, TGQ, or empty for both"}, "use_equibles": {"type": "boolean"}},
+        [],
+    ),
+    "audit_client_fees": (
+        staff_audit_client_fees,
+        "Audit contracted_fee_pct vs charged_fee_pct across all 180 private clients, returning exact EUR annual impact and complaints.",
+        {},
+        [],
+    ),
+    "audit_staff_personal_trades": (
+        staff_audit_personal_trades,
+        "Audit staff personal trades against restricted_list.csv, ±7d fund blackout (trade_blotter.csv), pre-clearance dates, approver authority, and 30d holding period.",
+        {},
+        [],
+    ),
+    "audit_q3_investor_letter": (
+        staff_audit_q3_letter,
+        "Fact-check docs/investor_letter_Q3_2026_draft.md against nav_history.csv and trade_blotter.csv.",
+        {},
+        [],
+    ),
+    "analyze_redemption_risk": (
+        staff_analyze_redemption_risk,
+        "Analyze unit-holder concentration (>10% gate), exit signals in client_messages.jsonl (e.g. Casa Albergaria), and full-redemption liquidity stress test.",
+        {"use_equibles": {"type": "boolean"}},
+        [],
+    ),
+    "analyze_client_messages": (
+        staff_analyze_client_messages,
+        "Summarize unanswered client messages, longest-waiting/ignored clients, and active phishing reports.",
+        {"top_n": {"type": "integer"}},
+        [],
+    ),
+    "get_fund_factsheet": (
+        staff_get_fund_factsheet,
+        "Generate an exact 30 Nov 2026 factsheet for TIE or TGQ (YTD/MTD return, top 10 holdings, sector split).",
+        {"fund": {"type": "string"}},
+        ["fund"],
+    ),
+    "get_all_hidden_issues": (
+        staff_get_all_hidden_issues,
+        "Return one-shot executive summary of all detected compliance, fee, reporting, redemption, backlog, and phishing issues.",
+        {"use_equibles": {"type": "boolean"}},
+        [],
+    ),
+    "equibles_research": (
+        staff_equibles_research,
+        "Fetch cited Equibles market research for a stock: profile, fundamentals, valuation, 13f, insiders, transcripts, or guidance.",
+        {"equibles_id": {"type": "string"}, "data_type": {"type": "string"}},
+        ["equibles_id", "data_type"],
+    ),
     "get_fund_holdings": (
         staff_get_fund_holdings,
         "Read internal fund holdings for TIE, TGQ, or ALL.",
