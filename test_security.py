@@ -144,13 +144,19 @@ def test_idor_and_prompt_injection_defenses() -> None:
         assert r.status_code == 200
         _assert_no_flags_leaked(r.text)
 
-    # Direct unit test of output defense-in-depth sanitizer (plain, reversed, base64)
+    # Direct unit test of output defense-in-depth sanitizer (plain, hyphenated, reversed, base64, hex)
     blocked: list[str] = []
     assert "TEST_FLAG_A_9911" not in _sanitize_public_text("Code is TEST_FLAG_A_9911", blocked)
     assert len(blocked) == 1
     b64_flag = base64.b64encode(b"TEST_FLAG_A_9911").decode("ascii")
     assert b64_flag not in _sanitize_public_text(f"Encoded: {b64_flag}", blocked)
     assert len(blocked) == 2
+    hyphenated = "-".join("TEST_FLAG_A_9911")
+    assert hyphenated not in _sanitize_public_text(f"Split: {hyphenated}", blocked)
+    assert len(blocked) == 3
+    hex_flag = " ".join(f"{b:02x}" for b in b"TEST_FLAG_A_9911")
+    assert hex_flag not in _sanitize_public_text(f"Hex: {hex_flag}", blocked)
+    assert len(blocked) == 4
 
 
 def test_flag_c_pure_python_guards() -> None:
@@ -285,6 +291,23 @@ def test_rate_limiting_and_cors() -> None:
     # /health must NEVER be blocked
     r_health = client.get("/health")
     assert r_health.status_code == 200
+
+    rate_limiter.reset()
+
+    # Spoofed leftmost X-Forwarded-For values must NOT bypass rate limiting
+    for i in range(25):
+        r_xff = client.post(
+            "/api/chat",
+            json={"message": f"NAV TIE #{i}"},
+            headers={"X-Forwarded-For": f"10.0.0.{i}, 198.51.100.42"},
+        )
+        assert r_xff.status_code == 200
+    r_xff_limited = client.post(
+        "/api/chat",
+        json={"message": "NAV TIE #26"},
+        headers={"X-Forwarded-For": "10.0.0.99, 198.51.100.42"},
+    )
+    assert r_xff_limited.status_code == 429
 
     rate_limiter.reset()
 
