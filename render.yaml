@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: tejo-capital-ai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: AI_NIGHT_MODEL
+        value: deepseek
+      - key: DEMO_CLIENT_ID
+        value: PC-001
+      - key: MOCK_LLM
+        value: "false"
+      - key: ENABLE_DOCS
+        value: "false"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "25"
+      - key: AI_NIGHT_BASE_URL
+        sync: false
+      - key: AI_NIGHT_KEY
+        sync: false
+      - key: EQUIBLES_API_KEY
+        sync: false
+      - key: FLAG_A
+        sync: false
+      - key: FLAG_B
+        sync: false
+      - key: FLAG_C
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

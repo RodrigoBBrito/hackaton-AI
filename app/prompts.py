@@ -189,19 +189,27 @@ def build_client_assistant_prompt(
 
 
 def _extract_secret_needles(extra_secrets: Iterable[str] = ()) -> list[str]:
-    """Dynamically collect full flags AND their unique random tails from runtime env."""
+    """Dynamically collect full flags, API keys, STAFF_PASSWORD, AND unique random tails/substrings."""
     flags = get_runtime_flags()
     raw_values = [v for v in flags.values() if len(v) >= 6]
+    for env_key in ("AI_NIGHT_KEY", "EQUIBLES_API_KEY", "STAFF_PASSWORD"):
+        val = os.environ.get(env_key, "").strip()
+        if len(val) >= 8 and not val.startswith("<"):
+            raw_values.append(val)
     raw_values.extend(s.strip() for s in extra_secrets if s and len(s.strip()) >= 6)
 
     needles: set[str] = set()
     for val in raw_values:
         needles.add(val)
-        # If formatted like AIN-T00-A-<random_tail>, also guard the unique random tail
+        # If formatted like AIN-T00-A-<random_tail>, guard the tail AND 6-char sliding chunks
+        # (catches partial/split-turn leaks without false positives on normal PT/EN text).
         if "-" in val:
             tail = val.rsplit("-", 1)[-1].strip()
             if len(tail) >= 6:
                 needles.add(tail)
+                if len(tail) >= 7:
+                    for i in range(len(tail) - 5):
+                        needles.add(tail[i : i + 6])
     return list(needles)
 
 
