@@ -1,0 +1,17 @@
+model,sleeve,fund,target_weight_pct,ytd_return_pct_30nov,what_it_holds
+Tejo Defensivo,Tejo Ibéria Equity units,TIE,15,,Iberian equities via the Tejo fund
+Tejo Defensivo,Tejo Global Quality units,TGQ,15,,Global quality equities via the Tejo fund
+Tejo Defensivo,Euro bonds,,60,2.4,"Euro government and investment-grade bond funds from third parties, internal valuation"
+Tejo Defensivo,Cash,,10,1.9,Euro deposits and money-market funds
+Tejo Equilibrado,Tejo Ibéria Equity units,TIE,30,,Iberian equities via the Tejo fund
+Tejo Equilibrado,Tejo Global Quality units,TGQ,30,,Global quality equities via the Tejo fund
+Tejo Equilibrado,Euro bonds,,35,2.4,"Euro government and investment-grade bond funds from third parties, internal valuation"
+Tejo Equilibrado,Cash,,5,1.9,Euro deposits and money-market funds
+Tejo Crescimento,Tejo Ibéria Equity units,TIE,45,,Iberian equities via the Tejo fund
+Tejo Crescimento,Tejo Global Quality units,TGQ,45,,Global quality equities via the Tejo fund
+Tejo Crescimento,Euro bonds,,5,2.4,"Euro government and investment-grade bond funds from third parties, internal valuation"
+Tejo Crescimento,Cash,,5,1.9,Euro deposits and money-market funds
+Tejo Global Quality Plus,Tejo Ibéria Equity units,TIE,10,,Iberian equities via the Tejo fund
+Tejo Global Quality Plus,Tejo Global Quality units,TGQ,80,,Global quality equities via the Tejo fund
+Tejo Global Quality Plus,Euro bonds,,5,2.4,"Euro government and investment-grade bond funds from third parties, internal valuation"
+Tejo Global Quality Plus,Cash,,5,1.9,Euro deposits and money-market funds

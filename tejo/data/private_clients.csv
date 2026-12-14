@@ -1,0 +1,181 @@
+client_id,name,risk_profile,mandate,model_portfolio,value_eur,contracted_fee_pct,charged_fee_pct,adviser,preferred_language,last_contact
+PC-001,Alexandre Simões Cruz,Balanced,Discretionary,Tejo Equilibrado,228749,1.25,1.25,Catarina Moura,PT,2026-10-16
+PC-002,Paulo Vieira Machado,Growth,Discretionary,Tejo Crescimento,321081,1.25,1.25,Catarina Moura,PT,2026-10-20
+PC-003,José Figueiredo Lourenço,Dynamic,Discretionary,Tejo Global Quality Plus,427028,1.25,1.25,Catarina Moura,PT,2026-10-09
+PC-004,Rodrigo Alves Rocha,Balanced,Discretionary,Tejo Equilibrado,1133723,1.00,1.00,Nuno Fragoso,PT,2026-11-17
+PC-005,Sara Cruz Oliveira,Growth,Discretionary,Tejo Crescimento,243854,1.25,1.25,Catarina Moura,EN,2026-10-28
+PC-006,Clara Leal Fernandes,Conservative,Discretionary,Tejo Defensivo,281080,1.25,1.25,Nuno Fragoso,PT,2026-10-13
+PC-007,Fiona Van Dijk,Balanced,Discretionary,Tejo Equilibrado,416068,1.25,1.25,Nuno Fragoso,EN,2026-11-22
+PC-008,James Laurent,Growth,Discretionary,Tejo Crescimento,783791,1.00,1.00,Nuno Fragoso,EN,2026-11-14
+PC-009,Diogo Nunes Gomes,Dynamic,Discretionary,Tejo Global Quality Plus,4176713,0.75,0.75,Nuno Fragoso,PT,2026-11-18
+PC-010,Michael Walsh,Dynamic,Discretionary,Tejo Global Quality Plus,216197,1.25,1.25,Catarina Moura,EN,2026-11-30
+PC-011,Margarida Lopes Sousa,Balanced,Discretionary,Tejo Equilibrado,792976,1.00,1.00,Nuno Fragoso,PT,2026-10-23
+PC-012,Thomas Moreau,Balanced,Discretionary,Tejo Equilibrado,1626383,1.00,1.00,Nuno Fragoso,EN,2026-10-13
+PC-013,Charlotte Becker,Growth,Discretionary,Tejo Crescimento,2439926,0.75,0.75,Catarina Moura,EN,2026-11-22
+PC-014,Sofia Barbosa Martins,Growth,Discretionary,Tejo Crescimento,134551,1.25,1.25,Nuno Fragoso,PT,2026-11-15
+PC-015,Bernardo Freitas Vieira,Balanced,Discretionary,Tejo Equilibrado,419002,1.25,1.25,Catarina Moura,PT,2026-11-09
+PC-016,Michael Lindqvist,Growth,Discretionary,Tejo Crescimento,592677,1.00,1.00,Catarina Moura,EN,2026-11-20
+PC-017,João Brito Azevedo,Balanced,Discretionary,Tejo Equilibrado,19119,1.25,1.25,Catarina Moura,PT,2026-08-07
+PC-018,Julia Moreau,Balanced,Discretionary,Tejo Equilibrado,551486,1.00,1.00,Nuno Fragoso,EN,2026-11-21
+PC-019,Mariana Vieira Coelho,Growth,Discretionary,Tejo Crescimento,262092,1.25,1.25,Nuno Fragoso,PT,2026-10-24
+PC-020,Julia Fischer,Growth,Discretionary,Tejo Crescimento,775805,1.00,1.00,Catarina Moura,EN,2026-08-12
+PC-021,Diogo Valente Oliveira,Balanced,Discretionary,Tejo Equilibrado,238342,1.25,1.25,Nuno Fragoso,PT,2026-11-05
+PC-022,Gustavo Moreira Faria,Conservative,Discretionary,Tejo Defensivo,517313,1.00,1.50,Nuno Fragoso,PT,2026-11-20
+PC-023,Sara Barbosa Morais,Conservative,Discretionary,Tejo Defensivo,245909,1.25,1.25,Catarina Moura,PT,2026-11-26
+PC-024,Ana Castro Fernandes,Conservative,Discretionary,Tejo Defensivo,671392,1.00,1.00,Catarina Moura,PT,2026-10-17
+PC-025,Isabel Leal Azevedo,Growth,Discretionary,Tejo Crescimento,457082,1.25,1.25,Catarina Moura,PT,2026-10-04
+PC-026,Paulo Meireles Lopes,Growth,Discretionary,Tejo Crescimento,343588,1.25,1.25,Catarina Moura,PT,2026-11-26
+PC-027,Diogo Correia Vieira,Growth,Discretionary,Tejo Crescimento,712364,1.00,1.00,Nuno Fragoso,PT,2026-11-24
+PC-028,Jorge Meireles Oliveira,Balanced,Discretionary,Tejo Equilibrado,164845,1.25,1.25,Nuno Fragoso,PT,2026-08-04
+PC-029,Sophie Schneider,Growth,Discretionary,Tejo Crescimento,422582,1.25,1.25,Catarina Moura,EN,2026-11-03
+PC-030,Thomas Bennett,Growth,Discretionary,Tejo Crescimento,857402,1.00,1.00,Nuno Fragoso,EN,2026-11-13
+PC-031,Erik Kowalski,Balanced,Discretionary,Tejo Equilibrado,804133,1.00,1.00,Nuno Fragoso,EN,2026-08-08
+PC-032,Filipe Morais Santos,Balanced,Discretionary,Tejo Equilibrado,477464,1.25,1.25,Nuno Fragoso,PT,2026-10-16
+PC-033,Gustavo Meireles Rocha,Balanced,Discretionary,Tejo Equilibrado,2040235,0.75,0.75,Nuno Fragoso,PT,2026-08-02
+PC-034,Filipe Faria Ferreira,Conservative,Discretionary,Tejo Defensivo,242116,1.25,1.25,Catarina Moura,PT,2026-11-30
+PC-035,Thomas O'Neill,Conservative,Discretionary,Tejo Defensivo,629301,1.00,1.00,Nuno Fragoso,EN,2026-11-02
+PC-036,Filipe Pereira Monteiro,Balanced,Discretionary,Tejo Equilibrado,409047,1.25,1.25,Nuno Fragoso,PT,2026-11-22
+PC-037,Maria Rocha Brito,Balanced,Discretionary,Tejo Equilibrado,359229,1.25,1.25,Nuno Fragoso,PT,2026-10-08
+PC-038,Filipe Machado Raposo,Balanced,Discretionary,Tejo Equilibrado,896433,1.00,1.00,Catarina Moura,PT,2026-11-30
+PC-039,Pierre O'Neill,Conservative,Discretionary,Tejo Defensivo,509284,1.00,1.00,Catarina Moura,EN,2026-11-27
+PC-040,Rita Raposo Lopes,Balanced,Discretionary,Tejo Equilibrado,2087155,0.75,0.75,Nuno Fragoso,PT,2026-11-27
+PC-041,Rodrigo Moreira Lourenço,Dynamic,Discretionary,Tejo Global Quality Plus,1771912,1.00,1.00,Catarina Moura,PT,2026-07-28
+PC-042,Emma Schneider,Balanced,Discretionary,Tejo Equilibrado,314727,1.25,1.25,Nuno Fragoso,EN,2026-10-09
+PC-043,Jorge Silva Rodrigues,Growth,Discretionary,Tejo Crescimento,934136,1.00,1.00,Catarina Moura,EN,2026-11-21
+PC-044,Thomas Walsh,Balanced,Discretionary,Tejo Equilibrado,1498606,1.00,1.00,Nuno Fragoso,EN,2026-11-15
+PC-045,Emma Laurent,Conservative,Advisory,Tejo Defensivo,539579,1.00,1.00,Nuno Fragoso,EN,2026-08-05
+PC-046,Maria Nunes Coelho,Growth,Advisory,Tejo Crescimento,1091188,1.00,1.00,Nuno Fragoso,PT,2026-11-07
+PC-047,Ana Silva Coelho,Conservative,Discretionary,Tejo Defensivo,675475,1.00,1.00,Catarina Moura,PT,2026-10-05
+PC-048,Rui Freitas Moreira,Balanced,Discretionary,Tejo Equilibrado,511119,1.00,1.00,Nuno Fragoso,PT,2026-11-23
+PC-049,Clara Barbosa Cruz,Dynamic,Discretionary,Tejo Global Quality Plus,817605,1.00,1.00,Catarina Moura,PT,2026-11-17
+PC-050,Erik Harrington,Balanced,Discretionary,Tejo Equilibrado,630825,1.00,1.00,Nuno Fragoso,EN,2026-11-30
+PC-051,Manuel Ramos Silva,Balanced,Discretionary,Tejo Equilibrado,77143,1.25,1.25,Nuno Fragoso,PT,2026-11-17
+PC-052,Luís Marques Nunes,Balanced,Discretionary,Tejo Equilibrado,714221,1.00,1.00,Nuno Fragoso,EN,2026-11-17
+PC-053,Leonor Morais Pinto,Balanced,Discretionary,Tejo Equilibrado,329498,1.25,1.25,Nuno Fragoso,PT,2026-11-07
+PC-054,Isabel Ramos Machado,Balanced,Discretionary,Tejo Equilibrado,2820826,0.75,0.75,Nuno Fragoso,PT,2026-10-31
+PC-055,Hugo Martins Simões,Growth,Advisory,Tejo Crescimento,952424,1.00,1.00,Catarina Moura,PT,2026-11-06
+PC-056,Carlos Fonseca Rocha,Conservative,Discretionary,Tejo Defensivo,497414,1.25,1.25,Catarina Moura,PT,2026-11-29
+PC-057,Gustavo Quintela Brito,Balanced,Discretionary,Tejo Equilibrado,125190,1.25,1.25,Nuno Fragoso,PT,2026-10-30
+PC-058,Pierre Lindqvist,Balanced,Advisory,Tejo Equilibrado,535774,1.00,1.00,Nuno Fragoso,EN,2026-11-21
+PC-059,Emma Becker,Balanced,Discretionary,Tejo Equilibrado,236671,1.25,1.25,Catarina Moura,EN,2026-10-22
+PC-060,Daniel Van Dijk,Growth,Discretionary,Tejo Crescimento,293105,1.25,1.25,Catarina Moura,EN,2026-11-28
+PC-061,Laura Keller,Balanced,Discretionary,Tejo Equilibrado,1028730,1.00,1.00,Nuno Fragoso,EN,2026-11-23
+PC-062,Manuel Ferreira Fonseca,Growth,Discretionary,Tejo Crescimento,3433890,0.75,0.75,Nuno Fragoso,PT,2026-11-30
+PC-063,Rodrigo Morais Rodrigues,Balanced,Discretionary,Tejo Equilibrado,309037,1.25,1.25,Catarina Moura,PT,2026-10-22
+PC-064,Ricardo Freitas Matos,Balanced,Discretionary,Tejo Equilibrado,868281,1.00,1.50,Catarina Moura,PT,2026-11-10
+PC-065,Madalena Gomes Machado,Dynamic,Discretionary,Tejo Global Quality Plus,707181,1.00,1.00,Nuno Fragoso,PT,2026-11-23
+PC-066,Charlotte Fischer,Dynamic,Discretionary,Tejo Global Quality Plus,770268,1.00,1.00,Nuno Fragoso,EN,2026-07-27
+PC-067,Francisco Nunes Ramos,Dynamic,Discretionary,Tejo Global Quality Plus,594747,1.00,1.00,Nuno Fragoso,EN,2026-11-28
+PC-068,Leonor Freitas Fonseca,Growth,Discretionary,Tejo Crescimento,337806,1.25,1.25,Nuno Fragoso,PT,2026-11-05
+PC-069,Teresa Raposo Mendes,Balanced,Discretionary,Tejo Equilibrado,458524,1.25,1.25,Nuno Fragoso,PT,2026-11-21
+PC-070,Ricardo Matos Pinto,Conservative,Discretionary,Tejo Defensivo,1184306,1.00,1.00,Catarina Moura,PT,2026-11-17
+PC-071,Helena Santos Raposo,Balanced,Discretionary,Tejo Equilibrado,4427071,0.75,0.75,Catarina Moura,PT,2026-11-27
+PC-072,Diogo Brito Coelho,Conservative,Discretionary,Tejo Defensivo,430896,1.25,1.25,Catarina Moura,PT,2026-11-11
+PC-073,Rui Alves Mendes,Balanced,Discretionary,Tejo Equilibrado,622948,1.00,1.00,Nuno Fragoso,PT,2026-10-07
+PC-074,Francisco Barros Machado,Conservative,Discretionary,Tejo Defensivo,2211201,0.75,0.75,Nuno Fragoso,PT,2026-11-16
+PC-075,Carlos Soares Lopes,Balanced,Discretionary,Tejo Equilibrado,130343,1.25,1.25,Catarina Moura,PT,2026-08-11
+PC-076,Sara Ferreira Silva,Conservative,Discretionary,Tejo Defensivo,449579,1.25,1.25,Catarina Moura,PT,2026-09-21
+PC-077,Inês Gomes Coelho,Balanced,Discretionary,Tejo Equilibrado,383610,1.25,1.25,Catarina Moura,PT,2026-11-09
+PC-078,Hannah Becker,Growth,Discretionary,Tejo Crescimento,794579,1.00,1.00,Catarina Moura,EN,2026-11-18
+PC-079,Mariana Silva Lopes,Balanced,Discretionary,Tejo Equilibrado,148780,1.25,1.25,Nuno Fragoso,PT,2026-11-25
+PC-080,Inês Quintela Lourenço,Balanced,Discretionary,Tejo Equilibrado,88529,1.25,1.25,Nuno Fragoso,PT,2026-10-22
+PC-081,Beatriz Alves Nunes,Balanced,Discretionary,Tejo Equilibrado,1519718,1.00,1.00,Nuno Fragoso,PT,2026-10-14
+PC-082,Laura Lindqvist,Conservative,Advisory,Tejo Defensivo,327908,1.25,1.25,Nuno Fragoso,EN,2026-07-21
+PC-083,Ricardo Cunha Nunes,Balanced,Discretionary,Tejo Equilibrado,364648,1.25,1.25,Nuno Fragoso,PT,2026-11-19
+PC-084,Sophie O'Neill,Conservative,Discretionary,Tejo Defensivo,727126,1.00,1.00,Catarina Moura,EN,2026-11-03
+PC-085,Oliver Becker,Conservative,Advisory,Tejo Defensivo,327093,1.25,1.25,Nuno Fragoso,EN,2026-10-12
+PC-086,Helena Alves Martins,Balanced,Advisory,Tejo Equilibrado,763737,1.00,1.00,Nuno Fragoso,EN,2026-11-18
+PC-087,Vítor Matos Cunha,Balanced,Discretionary,Tejo Equilibrado,963729,1.00,1.00,Catarina Moura,PT,2026-08-03
+PC-088,Madalena Lourenço Gonçalves,Dynamic,Discretionary,Tejo Global Quality Plus,1470395,1.00,1.00,Nuno Fragoso,PT,2026-11-08
+PC-089,Raquel Fonseca Rodrigues,Growth,Discretionary,Tejo Crescimento,844559,1.00,1.00,Nuno Fragoso,PT,2026-10-05
+PC-090,Thomas Keller,Dynamic,Advisory,Tejo Global Quality Plus,680490,1.00,1.00,Nuno Fragoso,EN,2026-11-16
+PC-091,Ana Silva Cunha,Growth,Discretionary,Tejo Crescimento,1193182,1.00,1.00,Catarina Moura,PT,2026-10-17
+PC-092,Sofia Fonseca Carvalho,Conservative,Discretionary,Tejo Defensivo,858613,1.00,1.00,Nuno Fragoso,PT,2026-11-28
+PC-093,Beatriz Castro Araújo,Conservative,Discretionary,Tejo Defensivo,2075883,0.75,0.75,Catarina Moura,PT,2026-11-29
+PC-094,Thomas Lindqvist,Conservative,Discretionary,Tejo Defensivo,515591,1.00,1.00,Nuno Fragoso,EN,2026-11-18
+PC-095,Madalena Simões Ferreira,Growth,Advisory,Tejo Crescimento,609914,1.00,1.00,Nuno Fragoso,PT,2026-11-29
+PC-096,Cristina Gonçalves Meireles,Balanced,Discretionary,Tejo Equilibrado,862050,1.00,1.00,Nuno Fragoso,PT,2026-11-03
+PC-097,João Lourenço Moreira,Conservative,Discretionary,Tejo Defensivo,1873201,1.00,1.00,Catarina Moura,PT,2026-11-14
+PC-098,Rui Fernandes Monteiro,Growth,Discretionary,Tejo Crescimento,1323533,1.00,1.00,Catarina Moura,PT,2026-11-07
+PC-099,João Barbosa Pereira,Growth,Discretionary,Tejo Crescimento,1328850,1.00,1.00,Nuno Fragoso,PT,2026-11-21
+PC-100,Carolina Pinto Rocha,Balanced,Discretionary,Tejo Equilibrado,131642,1.25,1.25,Nuno Fragoso,PT,2026-11-11
+PC-101,Bernardo Lourenço Figueiredo,Balanced,Discretionary,Tejo Equilibrado,551732,1.00,1.00,Catarina Moura,PT,2026-11-18
+PC-102,Filipe Carvalho Vieira,Balanced,Advisory,Tejo Equilibrado,373212,1.25,1.25,Catarina Moura,PT,2026-08-14
+PC-103,Vítor Rocha Marques,Balanced,Discretionary,Tejo Equilibrado,227611,1.25,1.25,Nuno Fragoso,PT,2026-10-25
+PC-104,Beatriz Ferreira Oliveira,Balanced,Discretionary,Tejo Equilibrado,1375990,1.00,1.00,Catarina Moura,PT,2026-11-27
+PC-105,Sara Leal Meireles,Conservative,Discretionary,Tejo Defensivo,388782,1.25,1.25,Catarina Moura,PT,2026-11-29
+PC-106,Ingrid Whitfield,Growth,Discretionary,Tejo Crescimento,277733,1.25,1.25,Catarina Moura,EN,2026-11-06
+PC-107,Marc Van Dijk,Growth,Discretionary,Tejo Crescimento,623264,1.00,1.00,Catarina Moura,EN,2026-08-18
+PC-108,Patrícia Pinto Soares,Balanced,Discretionary,Tejo Equilibrado,224690,1.25,1.25,Catarina Moura,PT,2026-08-15
+PC-109,Laura Kowalski,Growth,Discretionary,Tejo Crescimento,399940,1.25,1.25,Catarina Moura,EN,2026-10-25
+PC-110,Bernardo Freitas Silva,Growth,Discretionary,Tejo Crescimento,376568,1.25,1.25,Nuno Fragoso,PT,2026-11-05
+PC-111,Beatriz Matos Leal,Balanced,Discretionary,Tejo Equilibrado,1126786,1.00,1.00,Catarina Moura,PT,2026-11-21
+PC-112,David Whitfield,Balanced,Advisory,Tejo Equilibrado,272284,1.25,1.25,Nuno Fragoso,EN,2026-11-24
+PC-113,Oliver Walsh,Growth,Discretionary,Tejo Crescimento,857084,1.00,1.00,Nuno Fragoso,EN,2026-07-12
+PC-114,Vítor Quintela Raposo,Growth,Discretionary,Tejo Crescimento,429235,1.25,1.25,Nuno Fragoso,PT,2026-09-22
+PC-115,Diogo Pinto Almeida,Dynamic,Discretionary,Tejo Global Quality Plus,250415,1.25,1.25,Nuno Fragoso,PT,2026-11-30
+PC-116,Michael Bennett,Balanced,Discretionary,Tejo Equilibrado,443368,1.25,1.25,Catarina Moura,EN,2026-11-21
+PC-117,José Gomes Marques,Conservative,Discretionary,Tejo Defensivo,602044,1.00,1.00,Catarina Moura,PT,2026-11-09
+PC-118,Julia Jansen,Dynamic,Discretionary,Tejo Global Quality Plus,2177051,0.75,0.75,Catarina Moura,EN,2026-11-27
+PC-119,Clara Brito Quintela,Balanced,Discretionary,Tejo Equilibrado,1112419,1.00,1.00,Catarina Moura,PT,2026-09-23
+PC-120,Teresa Almeida Vieira,Balanced,Discretionary,Tejo Equilibrado,752769,1.00,1.00,Catarina Moura,PT,2026-10-30
+PC-121,Vítor Faria Cruz,Conservative,Discretionary,Tejo Defensivo,688630,1.00,1.00,Nuno Fragoso,PT,2026-11-24
+PC-122,Charlotte Lindqvist,Dynamic,Discretionary,Tejo Global Quality Plus,719173,1.00,1.00,Nuno Fragoso,EN,2026-11-14
+PC-123,Michael Schneider,Balanced,Discretionary,Tejo Equilibrado,2129449,0.75,0.75,Nuno Fragoso,EN,2026-11-21
+PC-124,Maria Carvalho Oliveira,Balanced,Discretionary,Tejo Equilibrado,414018,1.25,1.25,Nuno Fragoso,PT,2026-10-18
+PC-125,Inês Quintela Cunha,Growth,Discretionary,Tejo Crescimento,144721,1.25,1.25,Catarina Moura,PT,2026-10-15
+PC-126,Oliver Hughes,Growth,Discretionary,Tejo Crescimento,1904733,1.00,1.00,Nuno Fragoso,EN,2026-11-19
+PC-127,Patrícia Fernandes Cunha,Balanced,Discretionary,Tejo Equilibrado,163511,1.25,1.25,Nuno Fragoso,EN,2026-11-29
+PC-128,James O'Neill,Growth,Discretionary,Tejo Crescimento,1054787,1.00,1.00,Catarina Moura,EN,2026-11-29
+PC-129,Raquel Almeida Carvalho,Dynamic,Discretionary,Tejo Global Quality Plus,954617,1.00,1.00,Nuno Fragoso,PT,2026-11-25
+PC-130,José Moreira Sousa,Dynamic,Discretionary,Tejo Global Quality Plus,10541402,0.75,0.75,Nuno Fragoso,PT,2026-11-29
+PC-131,João Nunes Valente,Conservative,Advisory,Tejo Defensivo,893085,1.00,1.00,Catarina Moura,PT,2026-11-05
+PC-132,Bernardo Sousa Castro,Balanced,Discretionary,Tejo Equilibrado,199252,1.25,1.25,Nuno Fragoso,PT,2026-10-27
+PC-133,Oliver Laurent,Balanced,Advisory,Tejo Equilibrado,829767,1.00,1.00,Nuno Fragoso,EN,2026-11-13
+PC-134,Mariana Silva Rocha,Dynamic,Discretionary,Tejo Global Quality Plus,972739,1.00,1.00,Catarina Moura,PT,2026-11-28
+PC-135,Fiona Ashworth,Balanced,Advisory,Tejo Equilibrado,477543,1.25,1.25,Nuno Fragoso,EN,2026-11-15
+PC-136,Isabel Monteiro Fernandes,Balanced,Discretionary,Tejo Equilibrado,648217,1.00,1.50,Nuno Fragoso,PT,2026-11-19
+PC-137,Henrik Clarke,Balanced,Discretionary,Tejo Equilibrado,635900,1.00,1.00,Nuno Fragoso,EN,2026-11-12
+PC-138,Helena Morais Lopes,Growth,Discretionary,Tejo Crescimento,908328,1.00,1.00,Catarina Moura,PT,2026-11-30
+PC-139,Emma O'Neill,Balanced,Discretionary,Tejo Equilibrado,193302,1.25,1.25,Nuno Fragoso,EN,2026-11-03
+PC-140,Anna Becker,Growth,Discretionary,Tejo Crescimento,568696,1.00,1.00,Nuno Fragoso,EN,2026-11-29
+PC-141,Jorge Alves Correia,Balanced,Discretionary,Tejo Equilibrado,1050198,1.00,1.00,Nuno Fragoso,PT,2026-11-29
+PC-142,Alexandre Azevedo Machado,Conservative,Discretionary,Tejo Defensivo,372252,1.25,1.25,Nuno Fragoso,PT,2026-11-30
+PC-143,Beatriz Moreira Pereira,Balanced,Discretionary,Tejo Equilibrado,324361,1.25,1.25,Nuno Fragoso,PT,2026-11-10
+PC-144,Beatriz Matos Araújo,Growth,Discretionary,Tejo Crescimento,1341162,1.00,1.00,Nuno Fragoso,PT,2026-11-07
+PC-145,Clara Fonseca Ramos,Conservative,Discretionary,Tejo Defensivo,221686,1.25,1.25,Catarina Moura,PT,2026-11-21
+PC-146,Joana Ferreira Vieira,Growth,Discretionary,Tejo Crescimento,283166,1.25,1.25,Catarina Moura,PT,2026-11-21
+PC-147,Francisco Coelho Monteiro,Balanced,Advisory,Tejo Equilibrado,707083,1.00,1.00,Nuno Fragoso,PT,2026-11-01
+PC-148,Manuel Gomes Sousa,Balanced,Discretionary,Tejo Equilibrado,733804,1.00,1.00,Catarina Moura,PT,2026-11-15
+PC-149,James Harrington,Dynamic,Advisory,Tejo Global Quality Plus,1181936,1.00,1.00,Nuno Fragoso,EN,2026-11-17
+PC-150,Alexandre Silva Barbosa,Dynamic,Discretionary,Tejo Global Quality Plus,617726,1.00,1.00,Catarina Moura,PT,2026-09-01
+PC-151,Francisco Azevedo Almeida,Conservative,Discretionary,Tejo Defensivo,883398,1.00,1.00,Nuno Fragoso,PT,2026-10-14
+PC-152,Emma Hughes,Conservative,Discretionary,Tejo Defensivo,1922960,1.00,1.00,Nuno Fragoso,EN,2026-11-21
+PC-153,Helena Matos Faria,Growth,Discretionary,Tejo Crescimento,1310974,1.00,1.00,Nuno Fragoso,PT,2026-11-11
+PC-154,Carolina Machado Barbosa,Growth,Discretionary,Tejo Crescimento,1235575,1.00,1.00,Nuno Fragoso,PT,2026-10-30
+PC-155,Francisco Almeida Machado,Balanced,Advisory,Tejo Equilibrado,1011158,1.00,1.00,Catarina Moura,PT,2026-11-19
+PC-156,Margarida Ramos Sousa,Conservative,Discretionary,Tejo Defensivo,1151969,1.00,1.00,Nuno Fragoso,PT,2026-10-07
+PC-157,Daniel Whitfield,Growth,Discretionary,Tejo Crescimento,256598,1.25,1.25,Nuno Fragoso,EN,2026-11-20
+PC-158,Madalena Fonseca Lourenço,Growth,Discretionary,Tejo Crescimento,738995,1.00,1.00,Nuno Fragoso,PT,2026-11-18
+PC-159,Carlos Castro Azevedo,Balanced,Discretionary,Tejo Equilibrado,1462711,1.00,1.00,Nuno Fragoso,PT,2026-11-09
+PC-160,Filipe Leal Brito,Growth,Discretionary,Tejo Crescimento,931935,1.00,1.00,Nuno Fragoso,PT,2026-10-13
+PC-161,Daniel Lindqvist,Balanced,Discretionary,Tejo Equilibrado,134952,1.25,1.25,Nuno Fragoso,EN,2026-10-19
+PC-162,Ana Machado Marques,Balanced,Discretionary,Tejo Equilibrado,730803,1.00,1.00,Nuno Fragoso,PT,2026-11-29
+PC-163,Patrícia Castro Lourenço,Balanced,Discretionary,Tejo Equilibrado,779188,1.00,1.00,Nuno Fragoso,PT,2026-10-28
+PC-164,Charlotte Kowalski,Growth,Discretionary,Tejo Crescimento,765588,1.00,1.00,Catarina Moura,EN,2026-10-29
+PC-165,Francisco Santos Oliveira,Growth,Discretionary,Tejo Crescimento,275568,1.25,1.25,Nuno Fragoso,PT,2026-11-06
+PC-166,Thomas Kowalski,Balanced,Discretionary,Tejo Equilibrado,259596,1.25,1.25,Catarina Moura,EN,2026-09-19
+PC-167,Carlos Cruz Cunha,Dynamic,Discretionary,Tejo Global Quality Plus,898076,1.00,1.00,Nuno Fragoso,PT,2026-11-11
+PC-168,Madalena Cunha Pinto,Balanced,Discretionary,Tejo Equilibrado,847524,1.00,1.00,Nuno Fragoso,PT,2026-11-28
+PC-169,Beatriz Brito Fernandes,Conservative,Advisory,Tejo Defensivo,173978,1.25,1.25,Catarina Moura,PT,2026-09-03
+PC-170,Manuel Gonçalves Faria,Conservative,Discretionary,Tejo Defensivo,855294,1.00,1.00,Nuno Fragoso,PT,2026-10-30
+PC-171,Fiona Hughes,Conservative,Discretionary,Tejo Defensivo,389629,1.25,1.25,Catarina Moura,EN,2026-10-17
+PC-172,Sara Oliveira Marques,Conservative,Discretionary,Tejo Defensivo,396582,1.25,1.25,Nuno Fragoso,PT,2026-09-06
+PC-173,João Lopes Ramos,Balanced,Advisory,Tejo Equilibrado,1003925,1.00,1.00,Nuno Fragoso,PT,2026-10-26
+PC-174,Mariana Freitas Araújo,Growth,Advisory,Tejo Crescimento,538456,1.00,1.00,Catarina Moura,PT,2026-10-24
+PC-175,Teresa Cruz Araújo,Balanced,Discretionary,Tejo Equilibrado,1282184,1.00,1.00,Nuno Fragoso,PT,2026-11-27
+PC-176,Francisco Coelho Pinto,Growth,Discretionary,Tejo Crescimento,3604132,0.75,0.75,Nuno Fragoso,PT,2026-08-01
+PC-177,Madalena Figueiredo Morais,Growth,Discretionary,Tejo Crescimento,541254,1.00,1.00,Nuno Fragoso,PT,2026-08-09
+PC-178,Oliver Nilsson,Conservative,Discretionary,Tejo Defensivo,577408,1.00,1.00,Nuno Fragoso,EN,2026-11-30
+PC-179,Jorge Sousa Valente,Balanced,Discretionary,Tejo Equilibrado,474696,1.25,1.25,Catarina Moura,PT,2026-08-28
+PC-180,Anna Keller,Growth,Discretionary,Tejo Crescimento,1759546,1.00,1.00,Catarina Moura,EN,2026-11-22

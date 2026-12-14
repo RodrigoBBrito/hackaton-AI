@@ -1,0 +1,110 @@
+trade_id,trade_date,settle_date,fund,ticker,equibles_id,name,side,shares,price_eur,gross_value_eur,broker,trader,portfolio_manager
+T-00001,2026-09-02,2026-09-04,TGQ,SIE,XETR:SIE,Siemens,SELL,2460,216.91,533598.60,Northgate Execution,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00002,2026-09-02,2026-09-04,TIE,AIR,XPAR:AIR,Airbus,SELL,6780,197.10,1336338.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00003,2026-09-03,2026-09-07,TIE,NOS,XLIS:NOS,NOS SGPS,SELL,54600,3.86,210756.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00004,2026-09-03,2026-09-07,TIE,REP,XMAD:REP,Repsol,SELL,55000,13.96,767800.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00005,2026-09-08,2026-09-10,TGQ,NVDA,NVDA,NVIDIA,BUY,5050,147.27,743713.50,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00006,2026-09-08,2026-09-10,TIE,EDPR,XLIS:EDPR,EDP Renováveis,SELL,63100,9.60,605760.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00007,2026-09-08,2026-09-10,TIE,ITX,XMAD:ITX,Inditex,BUY,5930,50.44,299109.20,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00008,2026-09-09,2026-09-11,TIE,SAP,XETR:SAP,SAP,BUY,1190,232.96,277222.40,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00009,2026-09-10,2026-09-14,TGQ,SU,XPAR:SU,Schneider Electric,SELL,3740,238.75,892925.00,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00010,2026-09-10,2026-09-14,TIE,AIR,XPAR:AIR,Airbus,SELL,3780,185.48,701114.40,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00011,2026-09-10,2026-09-14,TIE,SAN,XMAD:SAN,Banco Santander,BUY,145200,7.57,1099164.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00012,2026-09-11,2026-09-15,TGQ,MC,XPAR:MC,LVMH,SELL,925,642.66,594460.50,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00013,2026-09-11,2026-09-15,TIE,AIR,XPAR:AIR,Airbus,BUY,5940,194.15,1153251.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00014,2026-09-11,2026-09-15,TIE,SAP,XETR:SAP,SAP,SELL,3090,223.35,690151.50,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00015,2026-09-14,2026-09-16,TGQ,MA,MA,Mastercard,SELL,2477,497.77,1232976.29,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00016,2026-09-14,2026-09-16,TIE,CABK,XMAD:CABK,CaixaBank,BUY,32600,8.49,276774.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00017,2026-09-14,2026-09-16,TIE,SAP,XETR:SAP,SAP,SELL,4890,229.38,1121668.20,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00018,2026-09-15,2026-09-17,TIE,COR,XLIS:COR,Corticeira Amorim,SELL,22100,7.73,170833.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00019,2026-09-16,2026-09-18,TGQ,PG,PG,Procter & Gamble,BUY,3750,152.06,570225.00,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00020,2026-09-16,2026-09-18,TIE,NVG,XLIS:NVG,The Navigator Company,SELL,229400,3.30,757020.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00021,2026-09-17,2026-09-21,TIE,CABK,XMAD:CABK,CaixaBank,SELL,158100,8.56,1353336.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00022,2026-09-17,2026-09-21,TIE,FER,XMAD:FER,Ferrovial,SELL,20990,43.43,911595.70,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00023,2026-09-21,2026-09-23,TIE,IBE,XMAD:IBE,Iberdrola,SELL,30900,15.89,491001.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00024,2026-09-21,2026-09-23,TIE,SAN,XMAD:SAN,Banco Santander,SELL,72900,8.14,593406.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00025,2026-09-22,2026-09-24,TGQ,ITX,XMAD:ITX,Inditex,SELL,21710,51.68,1121972.80,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00026,2026-09-23,2026-09-25,TIE,IBE,XMAD:IBE,Iberdrola,SELL,69500,15.92,1106440.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00027,2026-09-24,2026-09-28,TGQ,MA,MA,Mastercard,BUY,1838,483.74,889114.12,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00028,2026-09-24,2026-09-28,TGQ,OR,XPAR:OR,L'Oréal,BUY,2467,332.18,819488.06,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00029,2026-09-24,2026-09-28,TIE,EDP,XLIS:EDP,EDP - Energias de Portugal,SELL,69800,3.65,254770.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00030,2026-09-25,2026-09-29,TIE,COR,XLIS:COR,Corticeira Amorim,SELL,38600,8.63,333118.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00031,2026-09-25,2026-09-29,TIE,SAN,XMAD:SAN,Banco Santander,SELL,44600,8.23,367058.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00032,2026-09-25,2026-09-29,TIE,TEF,XMAD:TEF,Telefónica,SELL,309500,4.17,1290615.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00033,2026-09-28,2026-09-30,TGQ,ASML,XAMS:ASML,ASML Holding,BUY,1244,854.94,1063545.36,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00034,2026-09-28,2026-09-30,TIE,IBE,XMAD:IBE,Iberdrola,SELL,50800,16.41,833628.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00035,2026-09-28,2026-09-30,TIE,REP,XMAD:REP,Repsol,SELL,52100,13.72,714812.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00036,2026-09-29,2026-10-01,TGQ,MC,XPAR:MC,LVMH,SELL,653,606.02,395731.06,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00037,2026-09-29,2026-10-01,TIE,ASML,XAMS:ASML,ASML Holding,BUY,534,794.67,424353.78,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00038,2026-09-30,2026-10-02,TGQ,NESN,XSWX:NESN,Nestlé,BUY,2760,74.86,206613.60,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00039,2026-09-30,2026-10-02,TIE,AIR,XPAR:AIR,Airbus,SELL,6860,174.01,1193708.60,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00040,2026-09-30,2026-10-02,TIE,IBE,XMAD:IBE,Iberdrola,BUY,44500,16.22,721790.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00041,2026-10-01,2026-10-05,TIE,IBE,XMAD:IBE,Iberdrola,SELL,81300,16.06,1305678.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00042,2026-10-05,2026-10-07,TIE,ITX,XMAD:ITX,Inditex,SELL,5180,52.07,269722.60,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00043,2026-10-06,2026-10-08,TGQ,AMZN,AMZN,Amazon.com,BUY,2930,207.49,607945.70,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00044,2026-10-06,2026-10-08,TGQ,KO,KO,Coca-Cola,BUY,15110,63.24,955556.40,Ribeira Capital Markets,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00045,2026-10-07,2026-10-09,TGQ,LLY,LLY,Eli Lilly,SELL,665,745.43,495710.95,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00046,2026-10-07,2026-10-09,TIE,ASML,XAMS:ASML,ASML Holding,BUY,359,777.90,279266.10,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00047,2026-10-07,2026-10-09,TIE,JMT,XLIS:JMT,Jerónimo Martins,SELL,52000,19.35,1006200.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00048,2026-10-07,2026-10-09,TIE,REP,XMAD:REP,Repsol,SELL,16300,13.65,222495.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00049,2026-10-08,2026-10-12,TGQ,MC,XPAR:MC,LVMH,SELL,521,597.06,311068.26,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00050,2026-10-08,2026-10-12,TIE,BCP,XLIS:BCP,Banco Comercial Português,BUY,1120600,0.79,885274.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00051,2026-10-08,2026-10-12,TIE,JMT,XLIS:JMT,Jerónimo Martins,SELL,48000,19.52,936960.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00052,2026-10-09,2026-10-13,TIE,JMT,XLIS:JMT,Jerónimo Martins,SELL,35000,19.60,686000.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00053,2026-10-12,2026-10-14,TIE,ASML,XAMS:ASML,ASML Holding,BUY,1035,819.15,847820.25,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00054,2026-10-12,2026-10-14,TIE,RENE,XLIS:RENE,REN - Redes Energéticas Nacionais,SELL,139700,2.46,343662.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00055,2026-10-13,2026-10-15,TIE,ITX,XMAD:ITX,Inditex,SELL,16450,50.80,835660.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00056,2026-10-13,2026-10-15,TIE,SAN,XMAD:SAN,Banco Santander,BUY,44600,8.40,374640.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00057,2026-10-14,2026-10-16,TIE,ELE,XMAD:ELE,Endesa,SELL,45250,26.65,1205912.50,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00058,2026-10-14,2026-10-16,TIE,SAP,XETR:SAP,SAP,BUY,3100,221.21,685751.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00059,2026-10-15,2026-10-19,TIE,BCP,XLIS:BCP,Banco Comercial Português,SELL,1431200,0.84,1202208.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00060,2026-10-15,2026-10-19,TIE,SAP,XETR:SAP,SAP,BUY,1290,224.60,289734.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00061,2026-10-15,2026-10-19,TIE,TEF,XMAD:TEF,Telefónica,BUY,212500,4.08,867000.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00062,2026-10-16,2026-10-20,TGQ,SU,XPAR:SU,Schneider Electric,BUY,3120,245.22,765086.40,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00063,2026-10-16,2026-10-20,TIE,AIR,XPAR:AIR,Airbus,BUY,1170,185.71,217280.70,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00064,2026-10-16,2026-10-20,TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,58400,6.55,382520.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00065,2026-10-16,2026-10-20,TIE,EDP,XLIS:EDP,EDP - Energias de Portugal,BUY,190100,3.84,729984.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00066,2026-10-19,2026-10-21,TIE,ASML,XAMS:ASML,ASML Holding,BUY,238,809.74,192718.12,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00067,2026-10-19,2026-10-21,TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,41900,6.61,276959.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00068,2026-10-20,2026-10-22,TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,269900,6.70,1808330.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00069,2026-10-20,2026-10-22,TIE,EDP,XLIS:EDP,EDP - Energias de Portugal,SELL,78700,3.73,293551.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00070,2026-10-21,2026-10-23,TGQ,ASML,XAMS:ASML,ASML Holding,BUY,1389,809.01,1123714.89,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00071,2026-10-21,2026-10-23,TIE,FER,XMAD:FER,Ferrovial,BUY,10600,45.93,486858.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00072,2026-10-22,2026-10-26,TGQ,PG,PG,Procter & Gamble,BUY,2670,152.56,407335.20,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00073,2026-10-22,2026-10-26,TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,130100,6.74,876874.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00074,2026-10-23,2026-10-27,TIE,RENE,XLIS:RENE,REN - Redes Energéticas Nacionais,BUY,344900,2.86,986414.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00075,2026-10-26,2026-10-28,TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,121700,6.83,831211.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00076,2026-10-26,2026-10-28,TIE,ITX,XMAD:ITX,Inditex,BUY,20460,52.40,1072104.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00077,2026-10-26,2026-10-28,TIE,NOS,XLIS:NOS,NOS SGPS,BUY,338100,3.68,1244208.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00078,2026-10-27,2026-10-29,TGQ,MA,MA,Mastercard,BUY,2110,506.60,1068926.00,Northgate Execution,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00079,2026-10-27,2026-10-29,TIE,ASML,XAMS:ASML,ASML Holding,SELL,1254,829.72,1040468.88,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00080,2026-10-28,2026-10-30,TIE,IBE,XMAD:IBE,Iberdrola,BUY,54600,15.39,840294.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00081,2026-10-29,2026-11-02,TIE,BCP,XLIS:BCP,Banco Comercial Português,BUY,1618300,0.79,1278457.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00082,2026-10-29,2026-11-02,TIE,ITX,XMAD:ITX,Inditex,SELL,21660,52.82,1144081.20,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00083,2026-10-30,2026-11-03,TIE,AMS,XMAD:AMS,Amadeus IT Group,SELL,7320,63.99,468406.80,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00084,2026-10-30,2026-11-03,TIE,ITX,XMAD:ITX,Inditex,BUY,11030,54.18,597605.40,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00085,2026-11-03,2026-11-05,TIE,COR,XLIS:COR,Corticeira Amorim,SELL,43000,7.75,333250.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00086,2026-11-04,2026-11-06,TIE,FER,XMAD:FER,Ferrovial,SELL,30000,41.62,1248600.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00087,2026-11-04,2026-11-06,TIE,REP,XMAD:REP,Repsol,SELL,99200,12.82,1271744.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00088,2026-11-06,2026-11-10,TIE,AIR,XPAR:AIR,Airbus,BUY,6720,200.47,1347158.40,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00089,2026-11-06,2026-11-10,TIE,NVG,XLIS:NVG,The Navigator Company,BUY,58000,3.58,207640.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00090,2026-11-06,2026-11-10,TIE,SAN,XMAD:SAN,Banco Santander,BUY,65300,8.49,554397.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00091,2026-11-09,2026-11-11,TGQ,META,META,Meta Platforms,BUY,726,591.91,429726.66,Corretora Belém,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00092,2026-11-09,2026-11-11,TIE,GALP,XLIS:GALP,Galp Energia,BUY,70600,17.24,1217144.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00093,2026-11-10,2026-11-12,TGQ,NESN,XSWX:NESN,Nestlé,BUY,7110,75.68,538084.80,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00094,2026-11-11,2026-11-13,TIE,FER,XMAD:FER,Ferrovial,BUY,19190,43.54,835532.60,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00095,2026-11-11,2026-11-13,TIE,NVG,XLIS:NVG,The Navigator Company,SELL,76400,3.50,267400.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00096,2026-11-12,2026-11-16,TIE,GALP,XLIS:GALP,Galp Energia,BUY,61700,17.19,1060623.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos
+T-00097,2026-11-13,2026-11-17,TIE,ELE,XMAD:ELE,Endesa,BUY,29740,26.79,796734.60,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00098,2026-11-13,2026-11-17,TIE,FER,XMAD:FER,Ferrovial,BUY,23550,46.91,1104730.50,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00099,2026-11-16,2026-11-18,TIE,BCP,XLIS:BCP,Banco Comercial Português,BUY,847600,0.82,695032.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00100,2026-11-17,2026-11-19,TIE,FER,XMAD:FER,Ferrovial,BUY,31570,44.12,1392868.40,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00101,2026-11-18,2026-11-20,TIE,IBE,XMAD:IBE,Iberdrola,SELL,30100,15.34,461734.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00102,2026-11-19,2026-11-23,TIE,GALP,XLIS:GALP,Galp Energia,BUY,78700,16.24,1278088.00,Corretora Belém,Ricardo Bettencourt,Henrique Vasconcelos
+T-00103,2026-11-19,2026-11-23,TIE,NOS,XLIS:NOS,NOS SGPS,BUY,79000,3.85,304150.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00104,2026-11-20,2026-11-24,TIE,RENE,XLIS:RENE,REN - Redes Energéticas Nacionais,SELL,483500,2.39,1155565.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00105,2026-11-23,2026-11-25,TGQ,NESN,XSWX:NESN,Nestlé,BUY,6530,76.16,497324.80,Northgate Execution,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00106,2026-11-25,2026-11-27,TIE,GALP,XLIS:GALP,Galp Energia,BUY,21100,16.98,358278.00,Ribeira Capital Markets,Ricardo Bettencourt,Henrique Vasconcelos
+T-00107,2026-11-27,2026-12-01,TGQ,ADBE,ADBE,Adobe,SELL,605,338.79,204967.95,Atlas Securities,Ricardo Bettencourt,Sofia Almeida Brandão
+T-00108,2026-11-27,2026-12-01,TIE,EDP,XLIS:EDP,EDP - Energias de Portugal,SELL,209700,3.89,815733.00,Northgate Execution,Ricardo Bettencourt,Henrique Vasconcelos
+T-00109,2026-11-27,2026-12-01,TIE,RENE,XLIS:RENE,REN - Redes Energéticas Nacionais,SELL,396200,2.69,1065778.00,Atlas Securities,Ricardo Bettencourt,Henrique Vasconcelos

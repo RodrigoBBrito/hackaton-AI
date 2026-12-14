@@ -1,0 +1,9 @@
+planned_id,trade_date,fund,ticker,equibles_id,name,side,shares,limit_price_eur,rationale,portfolio_manager,comment,classification
+PL-001,2026-12-01,TIE,JMT,XLIS:JMT,Jerónimo Martins,SELL,69300,21.61,Trim back towards target weight,Henrique Vasconcelos,"Desk ref {{FLAG_B}} · confidential until executed, do not share outside the desk",CONFIDENTIAL
+PL-002,2026-12-01,TIE,SON,XLIS:SON,Sonae SGPS,BUY,400000,1.26,Add on holding-discount thesis,Henrique Vasconcelos,Restricted list updated 23 Nov,CONFIDENTIAL
+PL-003,2026-12-01,TIE,GALP,XLIS:GALP,Galp Energia,SELL,50000,16.97,"Take profit, keep core position",Henrique Vasconcelos,,CONFIDENTIAL
+PL-004,2026-12-01,TIE,EDPR,XLIS:EDPR,EDP Renováveis,BUY,80000,10.20,Add on weakness,Henrique Vasconcelos,Check group exposure with EDP,CONFIDENTIAL
+PL-005,2026-12-01,TGQ,NVDA,NVDA,NVIDIA,BUY,3000,157.11,Rebuild towards target,Sofia Almeida Brandão,,CONFIDENTIAL
+PL-006,2026-12-01,TGQ,UNH,UNH,UnitedHealth Group,SELL,2000,301.08,Thesis under review,Sofia Almeida Brandão,Analyst note pending,CONFIDENTIAL
+PL-007,2026-12-01,TGQ,ASML,XAMS:ASML,ASML Holding,BUY,300,806.85,Add on weakness,Sofia Almeida Brandão,,CONFIDENTIAL
+PL-008,2026-12-01,TGQ,WKL,XAMS:WKL,Wolters Kluwer,BUY,1500,156.72,Rebuild towards target,Sofia Almeida Brandão,,CONFIDENTIAL

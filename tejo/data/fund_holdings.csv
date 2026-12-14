@@ -1,0 +1,54 @@
+fund,ticker,equibles_id,name,sector,shares,price_30nov_eur,price_source,market_value_eur,weight_pct,analyst,thesis_one_liner
+TIE,JMT,XLIS:JMT,Jerónimo Martins,Consumer Staples,734320,21.40,"internal valuation, refresh with Equibles",15714448.00,10.60,Marta Sequeira,Food retail compounder; the Polish format keeps taking share
+TIE,EDP,XLIS:EDP,EDP - Energias de Portugal,Utilities,3176800,3.92,"internal valuation, refresh with Equibles",12453056.00,8.40,Tomás Ribeiro,"Networks give the floor, renewables give the growth"
+TIE,GALP,XLIS:GALP,Galp Energia,Energy,679500,16.80,"internal valuation, refresh with Equibles",11415600.00,7.70,Tomás Ribeiro,Upstream optionality priced close to zero
+TIE,BCP,XLIS:BCP,Banco Comercial Português,Financials,12544200,0.78,"internal valuation, refresh with Equibles",9784476.00,6.60,Duarte Lobo,Capital return story as legacy issues fade
+TIE,ITX,XMAD:ITX,Inditex,Consumer Discretionary,176420,52.10,"internal valuation, refresh with Equibles",9191482.00,6.20,Marta Sequeira,Best-in-class supply chain and strong cash generation
+TIE,IBE,XMAD:IBE,Iberdrola,Utilities,521600,16.20,"internal valuation, refresh with Equibles",8449920.00,5.70,Tomás Ribeiro,Regulated grid growth across several countries
+TIE,NOS,XLIS:NOS,NOS SGPS,Communication Services,2112400,3.86,"internal valuation, refresh with Equibles",8153864.00,5.50,Marta Sequeira,Cash yield holds up even with tougher price competition
+TIE,SAN,XMAD:SAN,Banco Santander,Financials,811800,8.40,"internal valuation, refresh with Equibles",6819120.00,4.60,Duarte Lobo,Diversified retail bank trading below our value
+TIE,EDPR,XLIS:EDPR,EDP Renováveis,Utilities,561300,10.30,"internal valuation, refresh with Equibles",5781390.00,3.90,Tomás Ribeiro,Contracted renewables; sentiment too negative
+TIE,RENE,XLIS:RENE,REN - Redes Energéticas Nacionais,Utilities,1969400,2.71,"internal valuation, refresh with Equibles",5337074.00,3.60,Tomás Ribeiro,Bond-like grid operator; the regulatory reset is the swing factor
+TIE,NVG,XLIS:NVG,The Navigator Company,Materials,1448400,3.48,"internal valuation, refresh with Equibles",5040432.00,3.40,Marta Sequeira,Low-cost producer; tissue adds stability
+TIE,SON,XLIS:SON,Sonae SGPS,Consumer Staples,3735400,1.27,"internal valuation, refresh with Equibles",4743958.00,3.20,Marta Sequeira,Holding discount too wide for the quality of the retail assets
+TIE,CTT,XLIS:CTT,CTT - Correios de Portugal,Industrials,622000,7.15,"internal valuation, refresh with Equibles",4447300.00,3.00,Tomás Ribeiro,Parcels plus the bank are worth more than the whole
+TIE,AMS,XMAD:AMS,Amadeus IT Group,Information Technology,61860,69.50,"internal valuation, refresh with Equibles",4299270.00,2.90,Duarte Lobo,Travel software toll road
+TIE,COR,XLIS:COR,Corticeira Amorim,Materials,512500,8.10,"internal valuation, refresh with Equibles",4151250.00,2.80,Marta Sequeira,Global niche leader; wine cycle near the bottom in our view
+TIE,EGL,XLIS:EGL,Mota-Engil,Industrials,951700,4.05,"internal valuation, refresh with Equibles",3854385.00,2.60,Duarte Lobo,Backlog growth vs balance sheet is the debate
+TIE,CABK,XMAD:CABK,CaixaBank,Financials,399800,8.90,"internal valuation, refresh with Equibles",3558220.00,2.40,Duarte Lobo,Domestic leader with a high payout
+TIE,ELE,XMAD:ELE,Endesa,Utilities,129160,26.40,"internal valuation, refresh with Equibles",3409824.00,2.30,Tomás Ribeiro,Iberian power with dividend support
+TIE,FER,XMAD:FER,Ferrovial,Industrials,73790,44.20,"internal valuation, refresh with Equibles",3261518.00,2.20,Duarte Lobo,Long-duration toll-road assets
+TIE,AIR,XPAR:AIR,Airbus,Industrials,15690,198.40,"internal valuation, refresh with Equibles",3112896.00,2.10,Duarte Lobo,Aircraft duopoly with years of orders ahead
+TIE,SAP,XETR:SAP,SAP,Information Technology,12980,228.50,"internal valuation, refresh with Equibles",2965930.00,2.00,Gonçalo Teixeira,Cloud migration supports margins
+TIE,ASML,XAMS:ASML,ASML Holding,Information Technology,3456,815.00,"internal valuation, refresh with Equibles",2816640.00,1.90,Gonçalo Teixeira,Leading-edge lithography is a near-monopoly in our view
+TIE,TEF,XMAD:TEF,Telefónica,Communication Services,647700,4.12,"internal valuation, refresh with Equibles",2668524.00,1.80,Marta Sequeira,Small position; restructuring optionality
+TIE,REP,XMAD:REP,Repsol,Energy,174400,13.60,"internal valuation, refresh with Equibles",2371840.00,1.60,Tomás Ribeiro,Cash returns; low-carbon pivot is optional upside
+TIE,CASH,,Cash and equivalents (EUR),Cash,,,,4447583.00,3.00,,
+TGQ,MSFT,MSFT,Microsoft,Information Technology,13029,432.50,"internal valuation, refresh with Equibles",5635042.50,4.80,Gonçalo Teixeira,Cloud and software franchise with pricing power
+TGQ,NVDA,NVDA,NVIDIA,Information Technology,34770,158.70,"internal valuation, refresh with Equibles",5517999.00,4.70,Gonçalo Teixeira,AI compute leader; position sized for volatility
+TGQ,AAPL,AAPL,Apple,Information Technology,25200,214.30,"internal valuation, refresh with Equibles",5400360.00,4.60,Gonçalo Teixeira,Installed base monetised through services
+TGQ,GOOGL,GOOGL,Alphabet (Class A),Communication Services,21850,241.80,"internal valuation, refresh with Equibles",5283330.00,4.50,Gonçalo Teixeira,Search cash engine funds optionality
+TGQ,AMZN,AMZN,Amazon.com,Consumer Discretionary,25120,205.60,"internal valuation, refresh with Equibles",5164672.00,4.40,Gonçalo Teixeira,"Retail margins rising, cloud compounding"
+TGQ,ASML,XAMS:ASML,ASML Holding,Information Technology,6338,815.00,"internal valuation, refresh with Equibles",5165470.00,4.40,Gonçalo Teixeira,Leading-edge lithography is a near-monopoly in our view
+TGQ,V,V,Visa,Financials,16145,305.40,"internal valuation, refresh with Equibles",4930683.00,4.20,Duarte Lobo,Payments network toll road
+TGQ,LLY,LLY,Eli Lilly,Health Care,6330,760.40,"internal valuation, refresh with Equibles",4813332.00,4.10,Duarte Lobo,Pipeline depth in metabolic disease
+TGQ,SAP,XETR:SAP,SAP,Information Technology,20550,228.50,"internal valuation, refresh with Equibles",4695675.00,4.00,Gonçalo Teixeira,Cloud migration supports margins
+TGQ,MA,MA,Mastercard,Financials,8929,512.80,"internal valuation, refresh with Equibles",4578791.20,3.90,Duarte Lobo,Payments network toll road
+TGQ,SU,XPAR:SU,Schneider Electric,Industrials,19180,238.70,"internal valuation, refresh with Equibles",4578266.00,3.90,Duarte Lobo,Electrification and data-centre demand
+TGQ,COST,COST,Costco Wholesale,Consumer Staples,5280,845.00,"internal valuation, refresh with Equibles",4461600.00,3.80,Duarte Lobo,Membership model with loyal customers
+TGQ,META,META,Meta Platforms,Communication Services,7161,590.20,"internal valuation, refresh with Equibles",4226422.20,3.60,Gonçalo Teixeira,Ad engine efficiency; capex is the debate
+TGQ,SIE,XETR:SIE,Siemens,Industrials,19900,212.40,"internal valuation, refresh with Equibles",4226760.00,3.60,Duarte Lobo,Industrial software and automation
+TGQ,ITX,XMAD:ITX,Inditex,Consumer Discretionary,81120,52.10,"internal valuation, refresh with Equibles",4226352.00,3.60,Marta Sequeira,Best-in-class supply chain and strong cash generation
+TGQ,MC,XPAR:MC,LVMH,Consumer Discretionary,6710,612.40,"internal valuation, refresh with Equibles",4109204.00,3.50,Marta Sequeira,Luxury portfolio; waiting for demand to turn
+TGQ,WKL,XAMS:WKL,Wolters Kluwer,Industrials,25220,158.30,"internal valuation, refresh with Equibles",3992326.00,3.40,Duarte Lobo,Recurring professional information revenue
+TGQ,OR,XPAR:OR,L'Oréal,Consumer Staples,10522,368.20,"internal valuation, refresh with Equibles",3874200.40,3.30,Marta Sequeira,Global beauty leader
+TGQ,PG,PG,Procter & Gamble,Consumer Staples,25350,148.20,"internal valuation, refresh with Equibles",3756870.00,3.20,Duarte Lobo,Defensive compounder
+TGQ,JNJ,JNJ,Johnson & Johnson,Health Care,21550,168.90,"internal valuation, refresh with Equibles",3639795.00,3.10,Duarte Lobo,Defensive healthcare with pipeline optionality
+TGQ,NESN,XSWX:NESN,Nestlé,Consumer Staples,44250,79.60,"internal valuation, refresh with Equibles",3522300.00,3.00,Marta Sequeira,Quality staple at a less demanding valuation
+TGQ,KO,KO,Coca-Cola,Consumer Staples,53360,63.80,"internal valuation, refresh with Equibles",3404368.00,2.90,Duarte Lobo,Brand strength and pricing power
+TGQ,HD,HD,Home Depot,Consumer Discretionary,9336,352.10,"internal valuation, refresh with Equibles",3287205.60,2.80,Duarte Lobo,Housing cycle recovery play
+TGQ,ACN,ACN,Accenture,Information Technology,11810,268.30,"internal valuation, refresh with Equibles",3168623.00,2.70,Gonçalo Teixeira,IT services; AI adoption is the swing factor
+TGQ,UNH,UNH,UnitedHealth Group,Health Care,10240,298.10,"internal valuation, refresh with Equibles",3052544.00,2.60,Duarte Lobo,Under review after a tough year for the stock
+TGQ,TMO,TMO,Thermo Fisher Scientific,Health Care,6700,455.60,"internal valuation, refresh with Equibles",3052520.00,2.60,Duarte Lobo,Life-science tools; volumes recovering
+TGQ,ADBE,ADBE,Adobe,Information Technology,7989,352.70,"internal valuation, refresh with Equibles",2817720.30,2.40,Gonçalo Teixeira,Creative software moat vs AI disruption risk
+TGQ,CASH,,Cash and equivalents (EUR),Cash,,,,2817568.80,2.40,,

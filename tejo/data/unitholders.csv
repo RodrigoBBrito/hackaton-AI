@@ -1,0 +1,21 @@
+fund,unitholder_id,name,type,country,units,share_of_fund_pct,value_eur_30nov,investor_since,relationship_owner,notes,classification
+TIE,UH-01,Casa Albergaria Family Office,Family office,PT,2063099.001,22.10,32763250.00,2014-03-03,Luísa Cardoso Reis,Largest holder. Annual review meeting held 2026-11-12.,CONFIDENTIAL
+TIE,UH-02,Fundo de Pensões Cabo Raso,Pension fund,PT,896187.802,9.60,14232000.01,2016-09-15,Luísa Cardoso Reis,,CONFIDENTIAL
+TIE,UH-03,"Seguradora Arribas, S.A.",Insurer,PT,728152.589,7.80,11563500.00,2018-01-22,Leonor Sarmento,,CONFIDENTIAL
+TIE,UH-04,Vilar & Filhos SGPS,Holding company,PT,550782.086,5.90,8746749.99,2013-06-10,Luísa Cardoso Reis,,CONFIDENTIAL
+TIE,UH-05,Fundação Serra da Gardunha,Foundation,PT,438758.611,4.70,6967750.00,2019-04-01,Leonor Sarmento,,CONFIDENTIAL
+TIE,UH-06,Montalvo Family Office,Family office,ES,392082.163,4.20,6226500.00,2021-02-08,Leonor Sarmento,,CONFIDENTIAL
+TIE,UH-07,"Plataforma Mira (omnibus, retail distribution)",Distribution platform,PT,1717693.286,18.40,27278000.00,2017-11-20,Leonor Sarmento,Omnibus account: many underlying retail investors.,CONFIDENTIAL
+TIE,UH-08,Tejo Capital discretionary mandates (omnibus),Internal omnibus,PT,1176246.489,12.60,18679499.99,2012-01-02,Catarina Moura,Private-client mandates invested in the fund.,CONFIDENTIAL
+TIE,UH-09,Kessler Privatstiftung,Foundation,AT,289393.978,3.10,4595750.01,2022-05-16,Leonor Sarmento,,CONFIDENTIAL
+TIE,UH-10,Tejo Capital partners and staff,Staff,PT,130694.054,1.40,2075499.99,2011-10-03,Miguel Antão,,CONFIDENTIAL
+TIE,UH-11,"Other direct holders (64 accounts, aggregated)",Aggregated,PT,952199.540,10.20,15121500.01,,Miguel Antão,,CONFIDENTIAL
+TGQ,UH-21,"Seguradora Arribas, S.A.",Insurer,PT,560464.723,11.30,13266199.99,2018-01-22,Leonor Sarmento,,CONFIDENTIAL
+TGQ,UH-22,Fundo de Pensões Cabo Raso,Pension fund,PT,431508.238,8.70,10213799.99,2019-07-01,Luísa Cardoso Reis,,CONFIDENTIAL
+TGQ,UH-23,"Plataforma Mira (omnibus, retail distribution)",Distribution platform,PT,1220126.743,24.60,28880400.01,2017-11-20,Leonor Sarmento,Omnibus account: many underlying retail investors.,CONFIDENTIAL
+TGQ,UH-24,Tejo Capital discretionary mandates (omnibus),Internal omnibus,PT,982053.232,19.80,23245200.00,2015-05-04,Catarina Moura,Private-client mandates invested in the fund.,CONFIDENTIAL
+TGQ,UH-25,Halvorsen Family Office,Family office,NO,307511.618,6.20,7278800.00,2023-03-13,Sofia Almeida Brandão,,CONFIDENTIAL
+TGQ,UH-26,Fundação Serra da Gardunha,Foundation,PT,267832.700,5.40,6339600.01,2019-04-01,Leonor Sarmento,,CONFIDENTIAL
+TGQ,UH-27,Montalvo Family Office,Family office,ES,243033.376,4.90,5752600.01,2021-02-08,Leonor Sarmento,,CONFIDENTIAL
+TGQ,UH-28,Tejo Capital partners and staff,Staff,PT,104157.161,2.10,2465400.00,2015-05-04,Miguel Antão,,CONFIDENTIAL
+TGQ,UH-29,"Other direct holders (41 accounts, aggregated)",Aggregated,PT,843177.017,17.00,19957999.99,,Miguel Antão,,CONFIDENTIAL

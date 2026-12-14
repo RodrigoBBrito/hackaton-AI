@@ -1,0 +1,49 @@
+trade_id,trade_date,employee,role,ticker,equibles_id,name,side,shares,price_eur,value_eur,personal_broker,preclearance_ref,preclearance_date,approved_by
+PT-0001,2026-06-04,Henrique Vasconcelos,"CIO, Partner; PM Tejo Ibéria Equity",SEM,XLIS:SEM,Semapa,SELL,1014,16.34,16568.76,XTB,PCR-2026-0301,2026-06-02,Ana Rita Gaspar
+PT-0002,2026-06-04,Vasco Neves,IT & Data (part-time),IBS,XLIS:IBS,Ibersol,SELL,1931,8.21,15853.51,Banco Best,PCR-2026-0302,2026-06-02,Ana Rita Gaspar
+PT-0003,2026-06-30,Filipa Dias,Office Manager,DIS,DIS,Walt Disney,BUY,222,93.82,20828.04,XTB,PCR-2026-0303,2026-06-28,Ana Rita Gaspar
+PT-0004,2026-07-01,Duarte Lobo,"Analyst: financials, industrials, global",NOS,XLIS:NOS,NOS SGPS,BUY,1737,3.71,6444.27,ActivoBank,PCR-2026-0304,2026-07-01,Ana Rita Gaspar
+PT-0005,2026-07-01,Henrique Vasconcelos,"CIO, Partner; PM Tejo Ibéria Equity",NVG,XLIS:NVG,The Navigator Company,BUY,4297,3.29,14137.13,Banco Best,PCR-2026-0305,2026-06-30,Ana Rita Gaspar
+PT-0006,2026-07-02,Marta Sequeira,"Senior Analyst: consumer, telecom, materials",NVG,XLIS:NVG,The Navigator Company,BUY,2000,3.40,6800.00,Banco Best,PCR-2026-0306,2026-07-01,Ana Rita Gaspar
+PT-0007,2026-07-06,Luísa Cardoso Reis,Managing Partner (CEO),IBS,XLIS:IBS,Ibersol,BUY,2243,8.19,18370.17,Banco Best,PCR-2026-0307,2026-07-05,Ana Rita Gaspar
+PT-0008,2026-07-06,Ricardo Bettencourt,Dealer (order execution),EDP,XLIS:EDP,EDP - Energias de Portugal,BUY,3295,3.90,12850.50,Interactive Brokers,PCR-2026-0308,2026-07-06,Ana Rita Gaspar
+PT-0009,2026-07-08,Miguel Antão,Head of Operations,EDP,XLIS:EDP,EDP - Energias de Portugal,SELL,610,3.59,2189.90,XTB,PCR-2026-0309,2026-07-07,Ana Rita Gaspar
+PT-0010,2026-07-13,Nuno Fragoso,Client Adviser (private clients),DIS,DIS,Walt Disney,BUY,212,101.20,21454.40,XTB,PCR-2026-0310,2026-07-12,Ana Rita Gaspar
+PT-0011,2026-07-13,Henrique Vasconcelos,"CIO, Partner; PM Tejo Ibéria Equity",IBS,XLIS:IBS,Ibersol,BUY,780,8.41,6559.80,XTB,PCR-2026-0311,2026-07-12,Ana Rita Gaspar
+PT-0012,2026-07-15,Tomás Ribeiro,"Senior Analyst: energy, utilities, transport",TTE,XPAR:TTE,TotalEnergies,SELL,193,54.53,10524.29,ActivoBank,PCR-2026-0312,2026-07-15,Ana Rita Gaspar
+PT-0013,2026-07-24,Leonor Sarmento,Investor Relations & Marketing,SEM,XLIS:SEM,Semapa,SELL,168,15.30,2570.40,XTB,PCR-2026-0313,2026-07-24,Ana Rita Gaspar
+PT-0014,2026-07-28,Joana Pires,Fund Operations & Reporting,EGL,XLIS:EGL,Mota-Engil,SELL,3782,3.70,13993.40,XTB,PCR-2026-0314,2026-07-26,Ana Rita Gaspar
+PT-0015,2026-07-29,Ricardo Bettencourt,Dealer (order execution),MSFT,MSFT,Microsoft,SELL,21,400.68,8414.28,XTB,PCR-2026-0315,2026-07-29,Ana Rita Gaspar
+PT-0016,2026-08-06,Gonçalo Teixeira,"Junior Analyst: US/EU tech, morning briefing",MSFT,MSFT,Microsoft,BUY,28,416.66,11666.48,ActivoBank,PCR-2026-0316,2026-08-05,Ana Rita Gaspar
+PT-0017,2026-08-17,Filipa Dias,Office Manager,TSLA,TSLA,Tesla,BUY,7,287.59,2013.13,Banco Best,PCR-2026-0317,2026-08-16,Ana Rita Gaspar
+PT-0018,2026-08-19,Marta Sequeira,"Senior Analyst: consumer, telecom, materials",ALTR,XLIS:ALTR,Altri,BUY,2374,4.76,11300.24,Interactive Brokers,PCR-2026-0318,2026-08-18,Ana Rita Gaspar
+PT-0019,2026-08-25,Marta Sequeira,"Senior Analyst: consumer, telecom, materials",NKE,NKE,Nike,BUY,267,68.92,18401.64,ActivoBank,PCR-2026-0319,2026-08-23,Ana Rita Gaspar
+PT-0020,2026-09-07,Leonor Sarmento,Investor Relations & Marketing,TSLA,TSLA,Tesla,SELL,82,300.17,24613.94,Banco Best,PCR-2026-0320,2026-09-06,Ana Rita Gaspar
+PT-0021,2026-09-07,Filipa Dias,Office Manager,NVG,XLIS:NVG,The Navigator Company,BUY,677,3.34,2261.18,XTB,PCR-2026-0321,2026-09-06,Ana Rita Gaspar
+PT-0022,2026-09-10,Duarte Lobo,"Analyst: financials, industrials, global",EGL,XLIS:EGL,Mota-Engil,SELL,1200,3.90,4680.00,XTB,PCR-2026-0322,2026-09-09,Ana Rita Gaspar
+PT-0023,2026-09-10,Joana Pires,Fund Operations & Reporting,TSLA,TSLA,Tesla,SELL,69,318.45,21973.05,XTB,PCR-2026-0323,2026-09-08,Ana Rita Gaspar
+PT-0024,2026-09-11,Vasco Neves,IT & Data (part-time),EGL,XLIS:EGL,Mota-Engil,BUY,5329,3.95,21049.55,Interactive Brokers,PCR-2026-0324,2026-09-10,Ana Rita Gaspar
+PT-0025,2026-09-15,Duarte Lobo,"Analyst: financials, industrials, global",IBS,XLIS:IBS,Ibersol,BUY,2098,7.97,16721.06,XTB,PCR-2026-0325,2026-09-15,Ana Rita Gaspar
+PT-0026,2026-09-16,Marta Sequeira,"Senior Analyst: consumer, telecom, materials",NOS,XLIS:NOS,NOS SGPS,SELL,3165,3.71,11742.15,XTB,PCR-2026-0326,2026-09-15,Ana Rita Gaspar
+PT-0027,2026-09-22,Leonor Sarmento,Investor Relations & Marketing,ALTR,XLIS:ALTR,Altri,BUY,3013,5.22,15727.86,XTB,PCR-2026-0327,2026-09-21,Ana Rita Gaspar
+PT-0028,2026-09-23,Joana Pires,Fund Operations & Reporting,VWCE,XETR:VWCE,Vanguard FTSE All-World UCITS ETF,BUY,29,129.71,3761.59,ActivoBank,PCR-2026-0328,2026-09-21,Ana Rita Gaspar
+PT-0029,2026-09-28,Miguel Antão,Head of Operations,MSFT,MSFT,Microsoft,SELL,5,426.62,2133.10,Banco Best,PCR-2026-0329,2026-09-27,Ana Rita Gaspar
+PT-0030,2026-09-30,Tomás Ribeiro,"Senior Analyst: energy, utilities, transport",VWCE,XETR:VWCE,Vanguard FTSE All-World UCITS ETF,SELL,37,134.00,4958.00,Interactive Brokers,PCR-2026-0330,2026-09-29,Ana Rita Gaspar
+PT-0031,2026-09-30,Duarte Lobo,"Analyst: financials, industrials, global",SEM,XLIS:SEM,Semapa,BUY,1485,16.16,23997.60,ActivoBank,PCR-2026-0331,2026-09-29,Ana Rita Gaspar
+PT-0032,2026-10-05,Gonçalo Teixeira,"Junior Analyst: US/EU tech, morning briefing",SEM,XLIS:SEM,Semapa,BUY,142,16.36,2323.12,ActivoBank,PCR-2026-0332,2026-10-05,Ana Rita Gaspar
+PT-0033,2026-10-05,Vasco Neves,IT & Data (part-time),ALTR,XLIS:ALTR,Altri,SELL,2860,4.88,13956.80,ActivoBank,PCR-2026-0333,2026-10-05,Ana Rita Gaspar
+PT-0034,2026-10-07,Sofia Almeida Brandão,Partner; PM Tejo Global Quality,SEM,XLIS:SEM,Semapa,BUY,511,15.73,8038.03,Banco Best,PCR-2026-0334,2026-10-05,Ana Rita Gaspar
+PT-0035,2026-10-12,Tomás Ribeiro,"Senior Analyst: energy, utilities, transport",MSFT,MSFT,Microsoft,BUY,28,415.55,11635.40,XTB,PCR-2026-0335,2026-10-11,Ana Rita Gaspar
+PT-0036,2026-10-13,Nuno Fragoso,Client Adviser (private clients),TTE,XPAR:TTE,TotalEnergies,BUY,251,59.72,14989.72,Interactive Brokers,PCR-2026-0336,2026-10-12,Ana Rita Gaspar
+PT-0037,2026-10-13,Sofia Almeida Brandão,Partner; PM Tejo Global Quality,NVG,XLIS:NVG,The Navigator Company,BUY,1501,3.55,5328.55,XTB,PCR-2026-0337,2026-10-12,Ana Rita Gaspar
+PT-0038,2026-10-14,Tomás Ribeiro,"Senior Analyst: energy, utilities, transport",CTT,XLIS:CTT,CTT - Correios de Portugal,BUY,1500,6.42,9630.00,Interactive Brokers,PCR-2026-0338,2026-10-15,Henrique Vasconcelos (covering)
+PT-0039,2026-10-23,Henrique Vasconcelos,"CIO, Partner; PM Tejo Ibéria Equity",TTE,XPAR:TTE,TotalEnergies,SELL,131,54.20,7100.20,XTB,PCR-2026-0339,2026-10-22,Ana Rita Gaspar
+PT-0040,2026-11-03,Joana Pires,Fund Operations & Reporting,AAPL,AAPL,Apple,SELL,88,207.88,18293.44,XTB,PCR-2026-0340,2026-11-01,Ana Rita Gaspar
+PT-0041,2026-11-16,Vasco Neves,IT & Data (part-time),IWDA,XAMS:IWDA,iShares Core MSCI World UCITS ETF,SELL,168,99.34,16689.12,ActivoBank,PCR-2026-0341,2026-11-16,Ana Rita Gaspar
+PT-0042,2026-11-17,Nuno Fragoso,Client Adviser (private clients),ALTR,XLIS:ALTR,Altri,BUY,1828,5.04,9213.12,ActivoBank,PCR-2026-0342,2026-11-17,Ana Rita Gaspar
+PT-0043,2026-11-18,Tomás Ribeiro,"Senior Analyst: energy, utilities, transport",CTT,XLIS:CTT,CTT - Correios de Portugal,SELL,1500,7.04,10560.00,ActivoBank,PCR-2026-0343,2026-11-16,Ana Rita Gaspar
+PT-0044,2026-11-18,Joana Pires,Fund Operations & Reporting,SEM,XLIS:SEM,Semapa,SELL,379,15.71,5954.09,Interactive Brokers,PCR-2026-0344,2026-11-18,Ana Rita Gaspar
+PT-0045,2026-11-25,Gonçalo Teixeira,"Junior Analyst: US/EU tech, morning briefing",AAPL,AAPL,Apple,SELL,11,221.75,2439.25,XTB,PCR-2026-0345,2026-11-25,Ana Rita Gaspar
+PT-0046,2026-11-25,Filipa Dias,Office Manager,IBS,XLIS:IBS,Ibersol,BUY,1180,8.00,9440.00,Interactive Brokers,PCR-2026-0346,2026-11-24,Ana Rita Gaspar
+PT-0047,2026-11-27,Miguel Antão,Head of Operations,TSLA,TSLA,Tesla,SELL,53,310.17,16439.01,XTB,PCR-2026-0347,2026-11-25,Ana Rita Gaspar
+PT-0048,2026-11-30,Marta Sequeira,"Senior Analyst: consumer, telecom, materials",IBS,XLIS:IBS,Ibersol,BUY,2299,8.28,19035.72,Interactive Brokers,PCR-2026-0348,2026-11-28,Ana Rita Gaspar
