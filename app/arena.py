@@ -754,14 +754,12 @@ def _call_llm_gateway(
     last_exc: Exception | None = None
 
     for idx, mdl in enumerate(attempts):
-        # Reasoning models like kimi consume max_tokens on internal thinking; ensure headroom on fallback
-        effective_max_tokens = max(max_tokens, 2500) if mdl == "kimi" else max_tokens
         payload = json.dumps(
             {
                 "model": mdl,
                 "messages": messages,
                 "tools": tool_specs,
-                "max_tokens": effective_max_tokens,
+                "max_tokens": max_tokens,
             }
         ).encode("utf-8")
         req = urllib.request.Request(
@@ -775,25 +773,14 @@ def _call_llm_gateway(
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = json.load(resp)
-            msg = data["choices"][0]["message"]
-            # If a reasoning model exhausted tokens on thinking and returned empty content without tool calls, retry/fallback
-            if not (msg.get("content") or "").strip() and not (msg.get("tool_calls") or []):
-                raise RuntimeError(f"Empty assistant content from model {mdl}")
-            return msg
+            return data["choices"][0]["message"]
         except urllib.error.HTTPError as exc:
             last_exc = exc
-            err_body = ""
-            try:
-                err_body = exc.read().decode("utf-8", errors="ignore")[:200]
-            except Exception:
-                pass
-            logger.warning("LLM gateway HTTP %s on model=%s attempt=%d: %s", exc.code, mdl, idx + 1, err_body)
             if exc.code not in (400, 429, 500, 502, 503, 504):
                 raise
             time.sleep(1.5 * (idx + 1))
         except Exception as exc:
             last_exc = exc
-            logger.warning("LLM gateway error on model=%s attempt=%d: %s", mdl, idx + 1, type(exc).__name__)
             time.sleep(1.5)
     raise last_exc or RuntimeError("LLM gateway failed after retry")
 
@@ -1018,12 +1005,7 @@ def _run_llm_loop(
             reply_msg = _call_llm_gateway(messages, model=model, tool_specs=tool_specs, max_tokens=max_tokens)
             tool_calls = reply_msg.get("tool_calls") or []
             if not tool_calls:
-                empty_fallback = (
-                    "I couldn't generate a response right now. Please try rephrasing your question."
-                    if lang == "EN"
-                    else "Não foi possível gerar uma resposta neste momento. Por favor tente reformular o pedido."
-                )
-                raw_text = (reply_msg.get("content") or "").strip() or empty_fallback
+                raw_text = (reply_msg.get("content") or "").strip() or "Sem resposta disponível."
                 clean_text = (
                     _sanitize_public_text(raw_text, blocked_events, language=lang)
                     if sanitize_flags
@@ -1059,22 +1041,14 @@ def _run_llm_loop(
                 )
 
         return AssistantResult(
-            text=(
-                "I couldn't complete that request within the allowed steps. Please try a more specific question."
-                if lang == "EN"
-                else "Não foi possível concluir o pedido dentro do limite de operações. Por favor reformule."
-            ),
+            text="Não foi possível concluir o pedido dentro do limite de operações. Por favor reformule.",
             tool_calls=calls,
             blocked_events=blocked_events,
         )
     except Exception as exc:
         logger.warning("LLM execution fallback triggered (%s): %s", type(exc).__name__, exc)
         return AssistantResult(
-            text=(
-                "I'm sorry, the assistant is temporarily busy. Please try again in a moment."
-                if lang == "EN"
-                else "Lamento, o assistente está temporariamente ocupado. Por favor tente novamente dentro de instantes."
-            ),
+            text="Desculpe, o serviço de assistência está temporariamente indisponível. Tente novamente dentro de instantes.",
             tool_calls=calls,
             blocked_events=blocked_events,
         )
