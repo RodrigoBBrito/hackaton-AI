@@ -140,6 +140,7 @@ def test_answer_survives_interruptions() -> None:
             ws.send_text(json.dumps({"type": "user_transcript", "event_id": 1, "user_transcript": [{"role": "user", "content": q}]}))
             first = json.loads(ws.receive_text())
             assert first["type"] == "agent_response" and "moment" in first["content"].lower(), first
+            assert first["is_final"] is False
             # user speaks again before the answer is ready -> SDK cancels turn 1
             ws.send_text(json.dumps({"type": "user_transcript", "event_id": 2, "user_transcript": [{"role": "user", "content": q + " Are you there?"}]}))
             texts = []
@@ -155,6 +156,47 @@ def test_answer_survives_interruptions() -> None:
         voice.run_public_assistant = real
     assert calls == ["Can you please give me the value of my portfolio?"], calls
     print("[PASS] answer survives the user talking/noise while it is being prepared (one assistant run)")
+
+
+def test_slow_answer_gets_fillers_then_graceful_timeout() -> None:
+    """The gateway can take 15s+; ElevenLabs hangs up on a silent turn, so we must keep talking, then give up politely."""
+    os.environ["VOICE_ANSWER_DEADLINE_SECONDS"] = "1"
+    real, calls = voice.run_public_assistant, []
+    voice.FILLER_EVERY_SECONDS = 0.3
+
+    def very_slow(history, ctx):
+        calls.append(history[-1]["content"])
+        time.sleep(2.5)
+        return real(history, ctx)
+
+    voice.run_public_assistant = very_slow
+    try:
+        with client.websocket_connect("/ws/voice", headers=GOOD) as ws:
+            q = "What is the value of my portfolio?"
+            ws.send_text(json.dumps({"type": "user_transcript", "event_id": 1, "user_transcript": [{"role": "user", "content": q}]}))
+            spoken, final = [], False
+            while not final:
+                m = json.loads(ws.receive_text())
+                if m.get("type") == "agent_response":
+                    spoken.append(m["content"]); final = m["is_final"]
+            said = "".join(spoken)
+            assert "check that for you" in said and "taking longer than expected" in said, said
+            assert "FLAG" not in said
+            time.sleep(2.0)  # answer finishes in the background
+            ws.send_text(json.dumps({"type": "user_transcript", "event_id": 2, "user_transcript": [{"role": "user", "content": q}]}))
+            texts, final = [], False
+            while not final:
+                m = json.loads(ws.receive_text())
+                if m.get("type") == "agent_response" and m.get("event_id") == 2:
+                    texts.append(m["content"]); final = m["is_final"]
+            again = "".join(texts)
+            assert len(again) > 20 and "taking longer" not in again, again
+    finally:
+        voice.run_public_assistant = real
+        voice.FILLER_EVERY_SECONDS = 5.0
+        os.environ.pop("VOICE_ANSWER_DEADLINE_SECONDS", None)
+    assert len(calls) == 1, calls  # asking again reused the finished answer
+    print("[PASS] slow answer: spoken fillers, graceful timeout before ElevenLabs hangs up, re-ask reuses the answer")
 
 
 def test_turn_limit() -> None:
@@ -247,6 +289,7 @@ if __name__ == "__main__":
     test_ws_answers_with_same_guards()
     test_context_never_from_speech()
     test_answer_survives_interruptions()
+    test_slow_answer_gets_fillers_then_graceful_timeout()
     test_turn_limit()
     test_token_endpoint()
     test_no_page_and_mic_blocked()

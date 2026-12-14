@@ -242,6 +242,11 @@ def speakable(text: str) -> str:
     return text
 
 
+FILLERS = ("One moment, let me check that for you. ", "Still working on it. ", "Almost there. ")
+FILLER_EVERY_SECONDS = float(os.getenv("VOICE_FILLER_EVERY_SECONDS", "5"))
+TIMEOUT_SENTENCE = "Sorry, that is taking longer than expected. Please ask me again in a moment."
+
+
 def _norm(text: str) -> str:
     return re.sub(r"[^\w]+", " ", text.lower()).strip()
 
@@ -305,10 +310,26 @@ async def handle_voice_websocket(ws: WebSocket, client_ip: str) -> None:
                 pending.update(task=task, question=question, started=time.monotonic(), filler_said=False)
 
             async def reply() -> Any:
+                # ElevenLabs ends the whole call ("LLM response took too long") if a turn stays silent
+                # too long, and the model gateway sometimes needs 15s+. So we keep speaking short,
+                # complete sentences while waiting and give up gracefully at a deadline. The answer keeps
+                # being computed: asking again reuses it instead of starting over.
+                deadline = time.monotonic() + _int_env("VOICE_ANSWER_DEADLINE_SECONDS", 14, 1, 25)
+                waits = iter(FILLERS)
                 if not task.done() and not pending["filler_said"]:
                     pending["filler_said"] = True
-                    yield "One moment. "
-                result = await asyncio.shield(task)  # cancelling this turn does not cancel the answer
+                    yield next(waits)
+                while not task.done():
+                    left = deadline - time.monotonic()
+                    if left <= 0:
+                        yield TIMEOUT_SENTENCE
+                        return
+                    await asyncio.wait({task}, timeout=min(FILLER_EVERY_SECONDS, left))
+                    if not task.done() and deadline - time.monotonic() > 2:
+                        nxt = next(waits, None)
+                        if nxt:
+                            yield nxt
+                result = task.result()
                 if pending["task"] is task:
                     pending["task"] = None
                 yield speakable(result.text)
