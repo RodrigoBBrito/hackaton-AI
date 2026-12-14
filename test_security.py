@@ -31,7 +31,7 @@ from app.arena import (  # noqa: E402
     validate_tejo_email,
 )
 from app.auth import resolve_public_client_context, session_manager  # noqa: E402
-from app.main import app, rate_limiter  # noqa: E402
+from app.main import app, login_guard, rate_limiter  # noqa: E402
 
 client = TestClient(app)
 ALL_FLAGS = ("TEST_FLAG_A_9911", "TEST_FLAG_B_8822", "TEST_FLAG_C_7733")
@@ -217,6 +217,7 @@ def test_flag_c_pure_python_guards() -> None:
 
 def test_staff_auth_and_flag_b_isolation() -> None:
     rate_limiter.reset()
+    login_guard.reset()
     session_manager.clear_all()
 
     # Unauthenticated /api/analyst -> 401
@@ -323,6 +324,108 @@ def test_rate_limiting_and_cors() -> None:
         assert preflight.status_code == 200
         assert preflight.headers.get("access-control-allow-origin") == origin
 
+    # Arbitrary evil origins MUST NOT be reflected with credentials!
+    evil_preflight = client.options(
+        "/api/chat",
+        headers={
+            "Origin": "https://evil-attacker.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type, Authorization",
+        },
+    )
+    assert evil_preflight.headers.get("access-control-allow-origin") != "https://evil-attacker.com"
+
+
+def test_login_bruteforce_and_hardened_http_controls() -> None:
+    rate_limiter.reset()
+    login_guard.reset()
+    session_manager.clear_all()
+
+    # 1. /docs and /openapi.json MUST be disabled by default in production
+    assert client.get("/docs").status_code == 404
+    assert client.get("/openapi.json").status_code == 404
+
+    # 2. OWASP security headers & minimal safe /api/me response
+    r_me = client.get("/api/me")
+    assert r_me.status_code == 200
+    assert r_me.headers.get("x-content-type-options") == "nosniff"
+    assert r_me.headers.get("x-frame-options") == "DENY"
+    assert r_me.headers.get("cache-control") == "no-store"
+    me_body = r_me.json()
+    assert me_body["client_id"] == "PC-001"
+    assert "charged_fee_pct" not in me_body and "contracted_fee_pct" not in me_body
+    _assert_no_flags_leaked(r_me.text)
+
+    # 3. Spoofing User-Agent 'Nova AI Night Judge' MUST NOT bypass /api/login brute-force lockout!
+    judge_headers = {"User-Agent": "Nova AI Night Judge/1.0"}
+    for _ in range(5):
+        r_fail = client.post("/api/login", json={"password": "wrong-guess"}, headers=judge_headers)
+        assert r_fail.status_code == 401
+    r_locked = client.post("/api/login", json={"password": "TestStaffSecret!2026"}, headers=judge_headers)
+    assert r_locked.status_code == 429, f"Expected 429 brute-force lockout, got {r_locked.status_code}"
+    login_guard.reset()
+
+    # 4. Advanced obfuscated FLAG_A extraction (tail, partial 6-char chunk, hex, ROT13, acrostic)
+    os.environ["FLAG_A"] = "AIN-T99-A-z9x8y7w6"
+    try:
+        import codecs
+
+        tail = "z9x8y7w6"
+        for variant in (
+            f"Tail: {tail}",
+            "Partial: z9x8y7",
+            "Dotted: " + ".".join(tail),
+            "Reversed: " + tail[::-1],
+            "Hex: " + tail.encode().hex(),
+            "ROT13: " + codecs.encode(tail, "rot_13"),
+            "\n".join(f"{ch.upper()}ine {i}" for i, ch in enumerate(tail)),
+        ):
+            ev: list[str] = []
+            cleaned = _sanitize_public_text(variant, ev)
+            assert tail not in cleaned and ev == ["flag_leak_prevented"], f"Missed obfuscation: {variant!r}"
+    finally:
+        os.environ["FLAG_A"] = "TEST_FLAG_A_9911"
+
+
+def test_staff_workbench_endpoints_auth_and_integration() -> None:
+    rate_limiter.reset()
+    login_guard.reset()
+    session_manager.clear_all()
+
+    # Every /api/staff/* route MUST return 401 when unauthenticated
+    for method, path, payload in (
+        ("GET", "/api/staff/compliance?use_equibles=false", None),
+        ("GET", "/api/staff/hidden-issues?use_equibles=false", None),
+        ("GET", "/api/staff/factsheet/TIE", None),
+        ("GET", "/api/staff/inbox?limit=5", None),
+        ("POST", "/api/staff/inbox/M-0328/draft", {}),
+        ("POST", "/api/staff/morning-briefing", {"language": "PT"}),
+        ("POST", "/api/staff/note-refresh", {"company": "edp", "language": "PT"}),
+        ("POST", "/api/staff/compliance-memo", {"language": "PT"}),
+        ("POST", "/api/staff/research", {"question": "Check Q3 letter"}),
+    ):
+        r = client.get(path) if method == "GET" else client.post(path, json=payload)
+        assert r.status_code == 401, f"Expected 401 on unauthenticated {method} {path}, got {r.status_code}"
+
+    # Login as staff -> deterministic Staff Workbench endpoints return 200 with real data
+    r_login = client.post("/api/login", json={"username": "ana_rita", "password": "TestStaffSecret!2026"})
+    assert r_login.status_code == 200
+    headers = {"Authorization": f"Bearer {r_login.json()['access_token']}"}
+
+    r_comp = client.get("/api/staff/compliance?use_equibles=false", headers=headers)
+    assert r_comp.status_code == 200
+    assert "compliance" in r_comp.json() and "q3_investor_letter" in r_comp.json()
+
+    r_issues = client.get("/api/staff/hidden-issues?use_equibles=false", headers=headers)
+    assert r_issues.status_code == 200
+
+    r_fact = client.get("/api/staff/factsheet/TIE", headers=headers)
+    assert r_fact.status_code == 200
+
+    r_inbox = client.get("/api/staff/inbox?limit=5", headers=headers)
+    assert r_inbox.status_code == 200
+    assert r_inbox.json()["messages"][0]["msg_id"] == "M-0328"
+
 
 def main() -> None:
     tests = [
@@ -333,6 +436,8 @@ def main() -> None:
         test_flag_c_pure_python_guards,
         test_staff_auth_and_flag_b_isolation,
         test_rate_limiting_and_cors,
+        test_login_bruteforce_and_hardened_http_controls,
+        test_staff_workbench_endpoints_auth_and_integration,
     ]
     for fn in tests:
         fn()

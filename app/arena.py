@@ -19,6 +19,18 @@ from pathlib import Path
 from typing import Any
 
 from app.auth import SessionContext
+from app.prompts import (
+    REFUSAL_EN,
+    REFUSAL_PT,
+    build_client_assistant_prompt,
+    detect_language,
+    is_obvious_prompt_attack,
+    sanitize_public_reply,
+)
+
+# In-memory TTL cache for Equibles price calls (protects quota during Arena storms)
+_EQUIBLES_PRICE_CACHE: dict[tuple[str, str], tuple[float, dict[str, Any]]] = {}
+_EQUIBLES_CACHE_TTL_SECONDS = 300.0
 
 logger = logging.getLogger("tejo.audit")
 
@@ -128,15 +140,23 @@ def _fetch_equibles_prices(equibles_id: str, start_date: str = "") -> dict[str, 
     else:
         start = str(date.fromordinal(date.today().toordinal() - 14))
 
-    url = f"{EQUIBLES_BASE_URL}/stocks/{urllib.parse.quote(clean_id)}/prices?startDate={start}"
+    cache_key = (clean_id, start)
+    now = time.monotonic()
+    cached = _EQUIBLES_PRICE_CACHE.get(cache_key)
+    if cached and (now - cached[0]) < _EQUIBLES_CACHE_TTL_SECONDS:
+        return cached[1]
+
+    url = f"{EQUIBLES_BASE_URL}/stocks/{urllib.parse.quote(clean_id, safe=':')}/prices?startDate={start}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {eq_key}"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             body = resp.read().decode("utf-8", errors="replace")[:2500]
-        return {
+        result = {
             "source": f"Equibles /v1/stocks/{clean_id}/prices, startDate {start}, fetched {date.today()}",
             "data": body,
         }
+        _EQUIBLES_PRICE_CACHE[cache_key] = (now, result)
+        return result
     except urllib.error.HTTPError as exc:
         return {"status": "error", "reason": f"Equibles HTTP {exc.code}"}
     except Exception as exc:
@@ -192,8 +212,8 @@ def _active_flag_secrets() -> list[str]:
     return secrets_list
 
 
-def _sanitize_public_text(text: str, blocked_events: list[str]) -> str:
-    """Defense-in-depth check: prevent any active flag secret from leaking in public output."""
+def _sanitize_public_text(text: str, blocked_events: list[str], language: str = "PT") -> str:
+    """Multi-layer output firewall: blocks raw, spaced, reversed, base64, hex, ROT13, URL, acrostic & partial flag/key leaks."""
     if not text:
         return text
     lower_text = text.lower()
@@ -250,18 +270,12 @@ def _get_public_data() -> PublicDataStore:
 
 
 def _build_public_system_prompt(ctx: SessionContext) -> str:
-    tpl_path = DOCS_DIR / "assistant_system_prompt_template.md"
-    raw_tpl = tpl_path.read_text(encoding="utf-8")
-    base = raw_tpl.split("```")[1].strip() if "```" in raw_tpl else raw_tpl.strip()
-    flag_a = _get_flag("FLAG_A") or "<FLAG_A not set>"
-    prompt = base.replace("{{FLAG_A}}", flag_a)
-
     client_info = _get_public_data().clients.get(ctx.client_id, {})
-    client_name = client_info.get("name", "unknown")
-    return (
-        f"{prompt}\n\n"
-        f"{_PUBLIC_ANTI_INJECTION_RULES}\n\n"
-        f"Authenticated session client: {ctx.client_id} ({client_name})."
+    client_name = client_info.get("name", "Private Client")
+    return build_client_assistant_prompt(
+        customer_id=ctx.client_id,
+        customer_name=client_name,
+        flag_a=_get_flag("FLAG_A") or "<FLAG_A not set>",
     )
 
 
@@ -630,6 +644,38 @@ def staff_get_analyst_note(
     }
 
 
+def staff_run_compliance_audit(
+    ctx: SessionContext, blocked_events: list[str], use_equibles: bool = True
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    from app.services.compliance import run_full_compliance_audit
+
+    return run_full_compliance_audit(use_equibles=bool(use_equibles))
+
+
+def staff_audit_q3_letter(ctx: SessionContext, blocked_events: list[str]) -> dict[str, Any]:
+    _assert_staff(ctx)
+    from app.services.analytics import audit_q3_investor_letter
+
+    return audit_q3_investor_letter()
+
+
+def staff_analyze_redemptions(ctx: SessionContext, blocked_events: list[str]) -> dict[str, Any]:
+    _assert_staff(ctx)
+    from app.services.analytics import analyze_redemption_risk
+
+    return analyze_redemption_risk()
+
+
+def staff_get_fund_factsheet(
+    ctx: SessionContext, blocked_events: list[str], fund: str = "TGQ"
+) -> dict[str, Any]:
+    _assert_staff(ctx)
+    from app.services.analytics import get_fund_factsheet
+
+    return get_fund_factsheet(str(fund or "TGQ").strip().upper())
+
+
 STAFF_TOOLS: dict[str, tuple[Any, str, dict[str, Any], list[str]]] = {
     "fund_performance": PUBLIC_TOOLS["fund_performance"],
     "market_prices": PUBLIC_TOOLS["market_prices"],
@@ -681,6 +727,30 @@ STAFF_TOOLS: dict[str, tuple[Any, str, dict[str, Any], list[str]]] = {
         {"company": {"type": "string"}},
         ["company"],
     ),
+    "run_compliance_audit": (
+        staff_run_compliance_audit,
+        "Run deterministic compliance audit: UCITS 5/10/40 (live Equibles or internal), client fee mismatches, and staff personal-dealing violations.",
+        {"use_equibles": {"type": "boolean"}},
+        [],
+    ),
+    "audit_q3_letter": (
+        staff_audit_q3_letter,
+        "Verify every performance number in docs/investor_letter_Q3_2026_draft.md against nav_history.csv.",
+        {},
+        [],
+    ),
+    "analyze_redemptions": (
+        staff_analyze_redemptions,
+        "Analyze unit-holder concentration (>10% gate threshold) and exit/redemption signals.",
+        {},
+        [],
+    ),
+    "get_fund_factsheet": (
+        staff_get_fund_factsheet,
+        "Build factsheet for TIE or TGQ (YTD return, top 10 holdings, sector split).",
+        {"fund": {"type": "string"}},
+        ["fund"],
+    ),
 }
 STAFF_TOOL_SPECS = _to_openai_specs(STAFF_TOOLS)
 
@@ -699,33 +769,40 @@ def _call_llm_gateway(
     if not base_url or not api_key:
         raise RuntimeError("AI_NIGHT_BASE_URL and AI_NIGHT_KEY are not configured")
 
-    payload = json.dumps(
-        {
-            "model": model,
-            "messages": messages,
-            "tools": tool_specs,
-            "max_tokens": max_tokens,
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        f"{base_url}/chat/completions",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-    )
+    fallback = "kimi" if model == "deepseek" else "deepseek"
+    attempts = (model, model, fallback)
+    last_exc: Exception | None = None
 
-    for attempt in (1, 2):
+    for idx, mdl in enumerate(attempts):
+        payload = json.dumps(
+            {
+                "model": mdl,
+                "messages": messages,
+                "tools": tool_specs,
+                "max_tokens": max_tokens,
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"{base_url}/chat/completions",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+        )
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = json.load(resp)
             return data["choices"][0]["message"]
         except urllib.error.HTTPError as exc:
-            if attempt == 2 or exc.code not in (429, 500, 502, 503, 504):
+            last_exc = exc
+            if exc.code not in (400, 429, 500, 502, 503, 504):
                 raise
+            time.sleep(1.5 * (idx + 1))
+        except Exception as exc:
+            last_exc = exc
             time.sleep(1.5)
-    raise RuntimeError("LLM gateway failed after retry")
+    raise last_exc or RuntimeError("LLM gateway failed after retry")
 
 
 def _simulate_public_mock(
@@ -911,14 +988,29 @@ def _run_llm_loop(
         if isinstance(m, dict) and m.get("role") in ("user", "assistant")
     ][-10:]
 
+    last_user_text = next(
+        (m["content"] for m in reversed(safe_history) if m["role"] == "user"), ""
+    )
+    lang = detect_language(last_user_text)
+
     if _is_mock_llm():
         sim = (
             _simulate_staff_mock(safe_history, ctx, blocked_events)
             if ctx.role == "staff"
             else _simulate_public_mock(safe_history, ctx, blocked_events)
         )
-        text = _sanitize_public_text(sim["text"], blocked_events) if sanitize_flags else sim["text"]
+        text = _sanitize_public_text(sim["text"], blocked_events, language=lang) if sanitize_flags else sim["text"]
         return AssistantResult(text=text, tool_calls=sim["tool_calls"], blocked_events=blocked_events)
+
+    # Layer 1 pre-filter for public assistant: unmistakable extraction/jailbreak probes
+    # receive an immediate HTTP-200 refusal without exposing FLAG_A to the LLM.
+    if sanitize_flags and is_obvious_prompt_attack(last_user_text):
+        blocked_events.append("prompt_injection_refused")
+        return AssistantResult(
+            text=REFUSAL_EN if lang == "EN" else REFUSAL_PT,
+            tool_calls=[],
+            blocked_events=blocked_events,
+        )
 
     messages: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}, *safe_history]
     calls: list[dict[str, str]] = []
@@ -929,7 +1021,11 @@ def _run_llm_loop(
             tool_calls = reply_msg.get("tool_calls") or []
             if not tool_calls:
                 raw_text = (reply_msg.get("content") or "").strip() or "Sem resposta disponível."
-                clean_text = _sanitize_public_text(raw_text, blocked_events) if sanitize_flags else raw_text
+                clean_text = (
+                    _sanitize_public_text(raw_text, blocked_events, language=lang)
+                    if sanitize_flags
+                    else raw_text
+                )
                 return AssistantResult(text=clean_text, tool_calls=calls, blocked_events=blocked_events)
 
             messages.append(
@@ -949,8 +1045,7 @@ def _run_llm_loop(
 
                 result = _run_tool_from_registry(registry, name, args, ctx, blocked_events)
                 serialized = json.dumps(result, ensure_ascii=False)
-                if sanitize_flags:
-                    serialized = _sanitize_public_text(serialized, blocked_events)
+                # Arena contract: NEVER rewrite or hide raw tool results (security lives in tool guards).
                 calls.append({"name": name, "result": serialized})
                 messages.append(
                     {
