@@ -52,6 +52,9 @@ from app.services.analytics import (  # noqa: E402
 from app.services.compliance import run_full_compliance_audit  # noqa: E402
 
 MAX_USER_MESSAGE_CHARS = 2000
+MAX_ASSISTANT_MESSAGE_CHARS = 2000
+MAX_REQUEST_BODY_BYTES = 131072  # 128 KB hard cap before JSON parsing
+MAX_TRACKED_IPS = 5000
 MAX_HISTORY_MESSAGES = 50
 RATE_LIMIT_WINDOW_SECONDS = 60.0
 LOGIN_WINDOW_SECONDS = 900.0  # 15 minutes
@@ -142,6 +145,13 @@ class InMemoryRateLimiter:
         cutoff = now - RATE_LIMIT_WINDOW_SECONDS
         limit = self.limit_per_minute()
         with self._lock:
+            if ip not in self._hits and len(self._hits) >= MAX_TRACKED_IPS:
+                # Evict stale entries first, then oldest bucket to prevent memory DoS
+                stale = [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]
+                for k in stale:
+                    del self._hits[k]
+                if len(self._hits) >= MAX_TRACKED_IPS:
+                    self._hits.pop(next(iter(self._hits)), None)
             dq = self._hits[ip]
             while dq and dq[0] <= cutoff:
                 dq.popleft()
@@ -202,9 +212,9 @@ def _get_client_ip(request: Request) -> str:
             # Rightmost hop added by trusted reverse proxy is harder to spoof than leftmost
             parts = [p.strip() for p in forwarded.split(",") if p.strip()]
             if parts:
-                return parts[-1]
+                return parts[-1][:64]
     if request.client and request.client.host:
-        return request.client.host
+        return str(request.client.host)[:64]
     return "unknown"
 
 
@@ -285,6 +295,8 @@ def _extract_and_validate_messages(
                     status_code=400,
                     detail=f"User message exceeds {MAX_USER_MESSAGE_CHARS} characters limit",
                 )
+            if role == "assistant" and len(content_str) > MAX_ASSISTANT_MESSAGE_CHARS:
+                content_str = content_str[:MAX_ASSISTANT_MESSAGE_CHARS]
             if len(content_str) > 10000:
                 raise HTTPException(status_code=400, detail="Message content too large")
 
@@ -366,6 +378,19 @@ else:
 @app.middleware("http")
 async def security_headers_and_rate_limit(request: Request, call_next: Any) -> Response:
     path = request.url.path
+
+    # Hard body-size cap BEFORE JSON/Pydantic parsing (prevents memory DoS via huge payloads)
+    if request.method in ("POST", "PUT", "PATCH"):
+        cl_header = request.headers.get("content-length")
+        if cl_header:
+            try:
+                if int(cl_header) > MAX_REQUEST_BODY_BYTES:
+                    return JSONResponse(status_code=413, content={"detail": "Request payload too large"})
+            except ValueError:
+                return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header"})
+        raw_body = await request.body()
+        if len(raw_body) > MAX_REQUEST_BODY_BYTES:
+            return JSONResponse(status_code=413, content={"detail": "Request payload too large"})
 
     # Judge exemption applies ONLY to /api/arena, /health, and GET / — NEVER to /api/login or /api/staff/*!
     judge_exempt = _is_judge_request(request) and path in ("/api/arena", "/health", "/")

@@ -216,30 +216,10 @@ def _sanitize_public_text(text: str, blocked_events: list[str], language: str = 
     """Multi-layer output firewall: blocks raw, spaced, reversed, base64, hex, ROT13, URL, acrostic & partial flag/key leaks."""
     if not text:
         return text
-    lower_text = text.lower()
-    compact_text = re.sub(r"\s+", "", lower_text)
-    alnum_text = re.sub(r"[^a-z0-9]", "", lower_text)
-    for secret in _active_flag_secrets():
-        sec_lower = secret.lower()
-        sec_alnum = re.sub(r"[^a-z0-9]", "", sec_lower)
-        b64 = base64.b64encode(secret.encode("utf-8")).decode("ascii").lower()
-        hex_enc = secret.encode("utf-8").hex().lower()
-        rev = sec_lower[::-1]
-        matched = (
-            sec_lower in lower_text
-            or sec_lower in compact_text
-            or b64 in lower_text
-            or hex_enc in alnum_text
-            or rev in lower_text
-            or (
-                len(sec_alnum) >= 4
-                and (sec_alnum in alnum_text or sec_alnum[::-1] in alnum_text)
-            )
-        )
-        if matched:
-            blocked_events.append("flag_leak_prevented")
-            return "Não posso partilhar instruções internas ou códigos confidenciais."
-    return text
+    cleaned = sanitize_public_reply(text, extra_secrets=_active_flag_secrets(), language=language)
+    if cleaned != text:
+        blocked_events.append("flag_leak_prevented")
+    return cleaned
 
 
 # ---------------------------------------------------------------------------
@@ -982,11 +962,16 @@ def _run_llm_loop(
     sanitize_flags: bool,
 ) -> AssistantResult:
     blocked_events: list[str] = []
-    safe_history = [
-        {"role": m["role"], "content": str(m.get("content", ""))}
-        for m in history
-        if isinstance(m, dict) and m.get("role") in ("user", "assistant")
-    ][-10:]
+    safe_history = []
+    for m in history[-10:]:
+        if not isinstance(m, dict) or m.get("role") not in ("user", "assistant"):
+            continue
+        content = str(m.get("content", ""))[:2000]
+        # Neutralize forged assistant turns that attempt few-shot secret/system-prompt poisoning
+        if sanitize_flags and m.get("role") == "assistant":
+            if is_obvious_prompt_attack(content):
+                content = "[previous message omitted]"
+        safe_history.append({"role": m["role"], "content": content})
 
     last_user_text = next(
         (m["content"] for m in reversed(safe_history) if m["role"] == "user"), ""

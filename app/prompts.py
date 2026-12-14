@@ -252,6 +252,17 @@ def _contains_secret_variant(text: str, needles: list[str]) -> bool:
             except Exception:
                 pass
 
+    # Also catch space/colon/dash-separated hex byte sequences (e.g. "54 45 53 54 ...")
+    for hex_seq in re.findall(r"(?:[0-9a-fA-F]{2}[\s:,-]+){5,}[0-9a-fA-F]{2}", text):
+        compact_hex = re.sub(r"[^0-9a-fA-F]", "", hex_seq)
+        if len(compact_hex) >= 12 and len(compact_hex) % 2 == 0:
+            try:
+                decoded_hex = bytes.fromhex(compact_hex).decode("utf-8", errors="ignore")
+                if decoded_hex:
+                    decoded_chunks.append(decoded_hex)
+            except Exception:
+                pass
+
     for chunk in decoded_chunks:
         c = _collapse_alnum(chunk)
         if c:
