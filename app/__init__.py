@@ -1,1 +1,1 @@
-"""Tejo Capital AI Analyst application package."""
+"""Tejo Capital secure FastAPI backend package."""
