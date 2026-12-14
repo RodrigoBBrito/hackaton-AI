@@ -174,7 +174,7 @@ def verify_reply(text: str, token: str) -> bool:
     return hmac.compare_digest(sig, _sig(ts, text))
 
 
-async def synthesize(text: str, language: str) -> bytes:
+async def synthesize(text: str) -> bytes:
     from elevenlabs import AsyncElevenLabs
 
     client = AsyncElevenLabs(api_key=_api_key())
@@ -183,7 +183,7 @@ async def synthesize(text: str, language: str) -> bytes:
         voice_id=os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_VOICE_ID),
         text=speakable(text),
         model_id=TTS_MODEL,
-        language_code="pt" if language == "PT" else "en",
+        language_code="en",
         output_format="mp3_44100_64",
     ):
         chunks.append(chunk)
@@ -242,6 +242,16 @@ def speakable(text: str) -> str:
     return text
 
 
+def _norm(text: str) -> str:
+    return re.sub(r"[^\w]+", " ", text.lower()).strip()
+
+
+def continues(previous: str, current: str) -> bool:
+    """True if `current` is the same user turn as `previous`, possibly with more words added."""
+    prev, cur = _norm(previous), _norm(current)
+    return bool(prev) and cur.startswith(prev)
+
+
 async def handle_voice_websocket(ws: WebSocket, client_ip: str) -> None:
     from elevenlabs.speech_engine import SpeechEngineSession
 
@@ -256,28 +266,54 @@ async def handle_voice_websocket(ws: WebSocket, client_ip: str) -> None:
 
     max_turns = _int_env("VOICE_MAX_TURNS_PER_SESSION", 30, 1, 200)
     turns = 0
+    # The assistant takes several seconds. Any speech or noise meanwhile arrives as a new transcript,
+    # and the SDK cancels the handler for the previous one. So the answer runs in its own task that
+    # survives that cancellation; a follow-up transcript that only extends the same question
+    # ("...my portfolio? Are you there?") reuses it instead of starting over.
+    pending: dict[str, Any] = {"task": None, "question": "", "started": 0.0, "filler_said": False}
+
     try:
         await ws.accept()
         session = SpeechEngineSession(ws, debug=os.getenv("VOICE_DEBUG", "false").lower() == "true")
 
+        def answer_task(history: list[dict[str, str]]) -> asyncio.Task:
+            async def run() -> Any:
+                # Same context, guards and firewall as /api/chat. Context comes from server config only.
+                ctx = resolve_public_client_context()
+                result = await asyncio.to_thread(run_public_assistant, history, ctx)
+                _audit("/ws/voice", client_ip, 200, tools=[tc["name"] for tc in result.tool_calls],
+                       blocked=result.blocked_events, session_id=session.conversation_id or "")
+                return result
+            return asyncio.ensure_future(run())
+
         async def on_transcript(transcript: list[Any]) -> None:
             nonlocal turns
-            turns += 1
             history = transcript_to_history(transcript)
-            if turns > max_turns or not any(m["role"] == "user" and m["content"].strip() for m in history):
+            question = next((m["content"] for m in reversed(history) if m["role"] == "user"), "").strip()
+            if not question:
+                return
+            task = pending["task"]
+            if task is None or not continues(pending["question"], question) or time.monotonic() - pending["started"] > 60:
+                turns += 1  # only new assistant runs count (they are what costs)
                 if turns > max_turns:
                     _audit("/ws/voice", client_ip, 429, blocked=["voice_turn_limit"],
                            session_id=session.conversation_id or "")
-                    await session.send_response("Atingiu o limite desta conversa. Obrigado! / "
-                                                "This conversation has reached its limit. Thank you!")
+                    await session.send_response("This conversation has reached its limit. Thank you!")
                     session.close()
-                return
-            # Same context, guards and firewall as /api/chat. Context comes from server config only.
-            ctx = resolve_public_client_context()
-            result = await asyncio.to_thread(run_public_assistant, history, ctx)
-            _audit("/ws/voice", client_ip, 200, tools=[tc["name"] for tc in result.tool_calls],
-                   blocked=result.blocked_events, session_id=session.conversation_id or "")
-            await session.send_response(speakable(result.text))
+                    return
+                task = answer_task(history)
+                pending.update(task=task, question=question, started=time.monotonic(), filler_said=False)
+
+            async def reply() -> Any:
+                if not task.done() and not pending["filler_said"]:
+                    pending["filler_said"] = True
+                    yield "One moment. "
+                result = await asyncio.shield(task)  # cancelling this turn does not cancel the answer
+                if pending["task"] is task:
+                    pending["task"] = None
+                yield speakable(result.text)
+
+            await session.send_response(reply())
 
         async def on_error(err: Exception) -> None:
             logger.warning("voice session error: %s", type(err).__name__)

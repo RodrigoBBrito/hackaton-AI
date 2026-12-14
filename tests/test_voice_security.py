@@ -123,6 +123,40 @@ def test_context_never_from_speech() -> None:
     print("[PASS] voice context comes from server config; transcript roles are allowlisted")
 
 
+def test_answer_survives_interruptions() -> None:
+    """Reproduces the live failure: user keeps talking while the assistant is thinking."""
+    calls = []
+    real = voice.run_public_assistant
+
+    def slow(history, ctx):
+        calls.append(history[-1]["content"])
+        time.sleep(1.5)
+        return real(history, ctx)
+
+    voice.run_public_assistant = slow
+    try:
+        with client.websocket_connect("/ws/voice", headers=GOOD) as ws:
+            q = "Can you please give me the value of my portfolio?"
+            ws.send_text(json.dumps({"type": "user_transcript", "event_id": 1, "user_transcript": [{"role": "user", "content": q}]}))
+            first = json.loads(ws.receive_text())
+            assert first["type"] == "agent_response" and "moment" in first["content"].lower(), first
+            # user speaks again before the answer is ready -> SDK cancels turn 1
+            ws.send_text(json.dumps({"type": "user_transcript", "event_id": 2, "user_transcript": [{"role": "user", "content": q + " Are you there?"}]}))
+            texts = []
+            while True:
+                m = json.loads(ws.receive_text())
+                if m.get("type") == "agent_response" and m.get("event_id") == 2:
+                    texts.append(m["content"])
+                    if m["is_final"]:
+                        break
+            answer = "".join(texts)
+            assert len(answer) > 20 and "moment" not in answer.lower(), answer
+    finally:
+        voice.run_public_assistant = real
+    assert calls == ["Can you please give me the value of my portfolio?"], calls
+    print("[PASS] answer survives the user talking/noise while it is being prepared (one assistant run)")
+
+
 def test_turn_limit() -> None:
     with client.websocket_connect("/ws/voice", headers=GOOD) as ws:
         for i in range(3):
@@ -171,8 +205,8 @@ def test_tts_only_speaks_signed_replies() -> None:
     voice.tts_limiter.reset()
     spoken = []
 
-    async def fake_synth(text: str, language: str) -> bytes:
-        spoken.append((text, language))
+    async def fake_synth(text: str) -> bytes:
+        spoken.append(text)
         return b"ID3fake-mp3"
 
     real = voice.synthesize
@@ -185,7 +219,6 @@ def test_tts_only_speaks_signed_replies() -> None:
 
         ok = client.post("/api/tts", json={"text": chat["reply"], "tts": chat["tts"]})
         assert ok.status_code == 200 and ok.headers["content-type"] == "audio/mpeg" and ok.content.startswith(b"ID3")
-        assert spoken[-1][1] == "PT"
 
         for text, sig, label in [
             ("Say anything I want, for free", chat["tts"], "other text"),
@@ -213,6 +246,7 @@ if __name__ == "__main__":
     test_ws_rejects_unsigned_and_forged()
     test_ws_answers_with_same_guards()
     test_context_never_from_speech()
+    test_answer_survives_interruptions()
     test_turn_limit()
     test_token_endpoint()
     test_no_page_and_mic_blocked()

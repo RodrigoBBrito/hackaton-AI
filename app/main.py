@@ -51,7 +51,6 @@ from app.services.analytics import (  # noqa: E402
 )
 from app.services.compliance import run_full_compliance_audit  # noqa: E402
 from app import voice  # noqa: E402
-from app.prompts import detect_language  # noqa: E402
 
 MAX_USER_MESSAGE_CHARS = 2000
 MAX_ASSISTANT_MESSAGE_CHARS = 2000
@@ -588,7 +587,7 @@ async def tts_endpoint(req: TTSRequest, request: Request) -> Response:
                     blocked_attempts=["tts_rate_limited"])
         raise HTTPException(status_code=429, detail="Too many requests. Please try again shortly.")
     try:
-        audio = await voice.synthesize(req.text, detect_language(req.text))
+        audio = await voice.synthesize(req.text)
     except Exception as exc:
         logging.getLogger("tejo.error").warning("tts error: %s", type(exc).__name__)
         raise HTTPException(status_code=502, detail="Voice service unavailable")

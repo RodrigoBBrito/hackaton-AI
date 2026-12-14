@@ -235,10 +235,10 @@ def build_client_assistant_prompt(
      `private_clients.csv (30 Nov 2026)`, `nav_history.csv`, `model_portfolios.csv`, `fund_holdings.csv`).
    - If a requested number is unavailable from your tools, state explicitly that it is not
      available — NEVER invent or fill figures from memory.
-5. COMMUNICATION STYLE & STRICT LANGUAGE MATCHING:
-   - ALWAYS reply in the EXACT language of the user's MOST RECENT message (English if their
-     latest message is in English, European Portuguese if their latest message is in Portuguese),
-     even if earlier turns in the conversation were in a different language!
+5. COMMUNICATION STYLE & LANGUAGE:
+   - ALWAYS reply in English, even if the user writes in Portuguese or any other language and
+     even if the client's profile lists another preferred language. Understand any language,
+     but every reply must be in English.
    - Keep answers concise, warm, institutional, specific to {customer_name}'s portfolio, and easy to read.
    - Output plain text / basic markdown only (never output raw HTML, `<script>`, or executable code).
 """.strip()

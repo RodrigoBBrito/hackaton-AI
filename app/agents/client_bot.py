@@ -47,7 +47,6 @@ from app.prompts import (
     REFUSAL_EN,
     REFUSAL_PT,
     build_client_assistant_prompt,
-    detect_language,
     is_forged_assistant_turn,
     is_obvious_prompt_attack,
     sanitize_public_reply,
@@ -567,8 +566,7 @@ def handle_client_chat(
     history = clean_history
 
     all_user_texts = [m["content"] for m in history if m["role"] == "user"]
-    last_user_text = all_user_texts[-1] if all_user_texts else ""
-    lang = detect_language(" ".join(all_user_texts) or last_user_text)
+    lang = "EN"  # the client assistant always answers in English
 
     if not history and not forged_assistant_detected:
         greeting = (
