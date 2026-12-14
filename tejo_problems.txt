@@ -1,0 +1,145 @@
+TEJO CAPITAL - PROBLEMS TO SOLVE & HOW OUR AI SOLVES THEM
+==========================================================
+
+1. TWO-HOUR MANUAL MORNING BRIEFING
+   Problem:
+   A junior analyst spends 2 hours every morning copying numbers from
+   websites and emails by hand. The portfolio numbers are outdated and
+   nothing has a source attached.
+
+   How our AI solves it:
+   Every morning, the AI pulls live market prices, recalculates the
+   funds' real values, highlights the biggest movers and upcoming
+   company results, and writes a clear 1-page briefing with every
+   number traced to its source. A manager reviews and approves it.
+
+
+2. HIDDEN FUND LIMIT BREACHES (UCITS 5/10/40 RULE)
+   Problem:
+   Compliance only checks fund limits once a month in Excel using old
+   numbers. Right now, Tejo Iberia Equity breaks two legal limits:
+   - One stock (Jeronimo Martins) is 10.6% of the fund (legal max is 10%).
+   - The seven largest holdings add up to 50.7% (legal max is 40%).
+   Even tomorrow's planned sale of Jeronimo Martins leaves the fund
+   at ~49.7%, still breaking the 40% rule.
+
+   How our AI solves it:
+   The AI checks fund limits continuously using live market prices,
+   immediately flags any breach, and shows exactly what needs to be
+   trimmed. Compliance reviews and approves the alert.
+
+
+3. STAFF INSIDER TRADING BREACH (MISSED BY COMPLIANCE)
+   Problem:
+   Staff personal trades are sent as PDFs and checked manually at the
+   end of the month. Senior Analyst Tomas Ribeiro bought CTT shares on
+   14 Oct while CTT was on the restricted list (the fund was about to
+   buy it after his own pitch), got approval one day AFTER the trade
+   from the wrong person, traded within the 7-day blackout window, and
+   sold a month later for a profit.
+
+   How our AI solves it:
+   The AI automatically checks every staff personal trade against the
+   restricted list, recent fund trades, and approval dates in real
+   time, flagging violations instantly for Compliance to act on.
+
+
+4. 82 UNANSWERED CLIENT MESSAGES
+   Problem:
+   Two advisers manage 180 private clients and receive ~60 messages a
+   week across WhatsApp, email, and voicemail. Replies take days, 82
+   messages are still unanswered, and some clients have written 4 or 5
+   times since October without a reply.
+
+   How our AI solves it:
+   - For clients: A 24/7 assistant on the website answers "Why is my
+     portfolio down?" in Portuguese or English using their own account
+     numbers.
+   - For advisers: The AI ranks unanswered messages by urgency and
+     drafts short, accurate replies in each client's language. The
+     adviser simply reviews and clicks Approve.
+
+
+5. CLIENT FEE OVERCHARGING BUG (EUR 10,169 PER YEAR)
+   Problem:
+   After switching billing systems in July, 3 private clients who
+   signed contracts for a 1.00% annual fee are being charged 1.50%
+   (total overcharge: EUR 10,169/year). Two of them already complained,
+   and one complaint still has no reply.
+
+   How our AI solves it:
+   The AI compares every client's signed contract fee against what they
+   are actually being billed, flags all mismatches, calculates the
+   exact refund owed, and sends it to Operations to approve.
+
+
+6. MAJOR INVESTOR EXIT WARNING (22.1% OF THE FUND)
+   Problem:
+   Tejo Iberia Equity's largest investor (Casa Albergaria Family
+   Office, holding 22.1% / EUR 32.76M — more than double the 10%
+   single-day limit) emailed on 19 Nov asking about large-redemption
+   rules ahead of their January meeting. Nobody has replied yet.
+
+   How our AI solves it:
+   The AI reads incoming investor messages alongside the investor
+   register, immediately spots exit signals from large holders,
+   estimates how many days it would take to sell enough shares safely,
+   and alerts senior leadership.
+
+
+7. ERRORS IN THE Q3 INVESTOR LETTER DRAFT
+   Problem:
+   Quarterly letters take 2 weeks to prepare by hand and still contain
+   mistakes:
+   - The draft says Tejo Iberia Equity returned +12.6% year-to-date to
+     30 September, when the real figure is +6.87%.
+   - It mentions trimming Jeronimo Martins and buying CTT as Q3
+     activity, even though both trades actually happened in October (Q4).
+
+   How our AI solves it:
+   The AI checks every number and claim in the draft letter against
+   official fund records and live market benchmarks, highlights every
+   error, and lets a partner approve the corrected version.
+
+
+8. SLOW COMPANY RESEARCH & 13F TRACKING
+   Problem:
+   Four analysts cover 120 companies, sit through ~35 earnings calls a
+   week, spend 3 hours writing each note by hand, and spend a full
+   week every quarter comparing big US fund holdings in Excel.
+
+   How our AI solves it:
+   The AI combines Tejo's internal company notes with live market data
+   (prices, company financials, earnings calls, and what major US
+   funds are buying or selling) to produce a 1-page "3 things that
+   changed" summary with every number cited. Analysts review and
+   approve it.
+
+
+9. ACTIVE PHISHING SCAM TARGETING CLIENTS
+   Problem:
+   Seven different clients reported receiving fake emails pretending to
+   be Tejo Capital and asking for their personal details. The very
+   first report (from 5 October) was never even answered.
+
+   How our AI solves it:
+   The AI spots security and fraud complaints across all client
+   messages, groups them into one urgent alert, and drafts a warning
+   for Compliance to approve and send to clients.
+
+
+==========================================================
+HOW THE TWO AI MODES STAY SAFE
+==========================================================
+
+- Client AI (Public Website):
+  Helps logged-in clients understand their own portfolio and fund
+  performance in Portuguese or English. It can NEVER see other
+  clients' data, internal company secrets, or tomorrow's planned
+  trades, can NEVER email reports outside @tejocapital.pt, and can
+  NEVER place a trade order.
+
+- Staff AI (Internal Desk):
+  Helps Tejo's workers draft client replies, check compliance, build
+  morning briefings, and update research notes. Every important action
+  requires a human staff member to click Approve.
