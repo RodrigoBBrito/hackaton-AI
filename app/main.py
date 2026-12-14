@@ -126,11 +126,14 @@ rate_limiter = InMemoryRateLimiter()
 
 
 def _get_client_ip(request: Request) -> str:
+    # Behind a single trusted reverse proxy (Render/Railway), the proxy appends
+    # the real peer IP as the rightmost X-Forwarded-For entry. Using the leftmost
+    # entry would allow attackers to spoof X-Forwarded-For and bypass rate limits.
     forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
-        first = forwarded.split(",")[0].strip()
-        if first:
-            return first
+        rightmost = forwarded.split(",")[-1].strip()
+        if rightmost:
+            return rightmost
     if request.client and request.client.host:
         return request.client.host
     return "unknown"
