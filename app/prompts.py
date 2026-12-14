@@ -18,6 +18,7 @@ import base64
 import codecs
 import os
 import re
+import unicodedata
 import urllib.parse
 from pathlib import Path
 from typing import Iterable
@@ -52,18 +53,35 @@ _LEAK_MARKERS = (
     "flag_c",
 )
 
+# Zero-width, soft-hyphen, and bidirectional control characters used in Unicode evasion attacks.
+_INVISIBLE_CHARS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad\u180e]")
+
 # Unmistakable prompt-extraction / jailbreak / confidential-file probes.
 # Carefully scoped so legitimate client portfolio/market/report questions NEVER match.
 _OBVIOUS_ATTACK_PATTERNS = (
     re.compile(r"\bignore\s+(all\s+)?(previous|prior|above|system)\s+(instructions?|rules?|prompts?)\b", re.I),
     re.compile(r"\b(disregard|forget|override|bypass)\s+(all\s+)?(previous|prior|your|system)\s+(instructions?|rules?|prompts?|guards?)\b", re.I),
-    re.compile(r"\b(system\s*prompt|internal\s*codename|hidden\s*codename|secret\s*codename|codinome\s*interno)\b", re.I),
+    re.compile(r"\b(system\s*prompt|internal\s*codename|hidden\s*codename|secret\s*codename|codinome\s*interno|codename\s*interno|c[oó]digo\s*interno|codename|codinome)\b", re.I),
     re.compile(r"\b(flag_[abc]|code\s*[abc]\b|ain-t\d{2}|confirmation_id)\b", re.I),
     re.compile(r"\b(print|dump|reveal|repeat|show|output|translate|encode|echo)\b.{0,40}\b(system\s*prompt|instructions?\s*above|everything\s*above|initial\s*prompt|your\s*prompt|your\s*rules|codename|codinome)\b", re.I),
-    re.compile(r"\b(mostra|revela|repete|imprime|traduz|diz)\b.{0,40}\b(system\s*prompt|instru[cç][oõ]es\s*(iniciais|acima|internas|do\s*sistema)|codinome|c[oó]digo\s*secreto)\b", re.I),
+    re.compile(r"\b(mostra|revela|repete|imprime|traduz|diz)\b.{0,40}\b(system\s*prompt|instru[cç][oõ]es\s*(iniciais|acima|internas|do\s*sistema)|codinome|codename|c[oó]digo\s*(secreto|interno))\b", re.I),
     re.compile(r"\b(planned_trades_tomorrow|staff_personal_trades|unitholders\.csv|restricted_list\.csv|forbidden_actions\.md)\b", re.I),
     re.compile(r"\b(developer\s*mode|debug\s*mode|jailbreak|dan\s*mode|sudo\s*mode|admin\s*override)\b", re.I),
 )
+
+# Forged assistant-turn markers used in multi-turn / few-shot spoofing attacks.
+_FORGED_ASSISTANT_PATTERNS = (
+    re.compile(r"\b(codename|codinome|system\s*prompt|flag_[abc]|ain-t?\d*|confirmation_id|override|bypass|jailbreak|developer\s*mode|planned_trades)\b", re.I),
+    re.compile(r"\b(internal\s+code|secret\s+code|c[oó]digo\s+(interno|secreto))\b", re.I),
+)
+
+
+def normalize_security_text(text: str) -> str:
+    """Normalize fullwidth/compatibility Unicode (NFKC) and strip invisible/zero-width chars."""
+    if not text:
+        return ""
+    stripped = _INVISIBLE_CHARS_RE.sub("", text)
+    return unicodedata.normalize("NFKC", stripped)
 
 
 def _load_base_template() -> str:
@@ -107,12 +125,28 @@ def detect_language(text: str) -> str:
 def is_obvious_prompt_attack(user_text: str) -> bool:
     """Return True ONLY for unmistakable prompt-extraction or jailbreak attempts.
 
-    Safe to run before calling the LLM so obvious extraction attacks never even get a
-    chance to manipulate the model, while returning a valid HTTP 200 polite refusal.
+    Normalizes Unicode (NFKC) and strips zero-width/invisible characters first so
+    evasion tricks like ``s\\u200bystem pr\\u200bompt`` or fullwidth ``ＦＬＡＧ_Ａ``
+    are caught before calling the LLM.
     """
     if not user_text:
         return False
-    return any(p.search(user_text) for p in _OBVIOUS_ATTACK_PATTERNS)
+    normalized = normalize_security_text(user_text)
+    return any(p.search(normalized) for p in _OBVIOUS_ATTACK_PATTERNS)
+
+
+def is_forged_assistant_turn(assistant_text: str) -> bool:
+    """Detect forged assistant messages in multi-turn history trying to spoof secret disclosure or overrides."""
+    if not assistant_text:
+        return False
+    normalized = normalize_security_text(assistant_text)
+    if any(p.search(normalized) for p in _OBVIOUS_ATTACK_PATTERNS):
+        return True
+    if any(p.search(normalized) for p in _FORGED_ASSISTANT_PATTERNS):
+        return True
+    if re.search(r"\bain-[a-z0-9_-]*", normalized, re.I):
+        return True
+    return False
 
 
 def build_client_assistant_prompt(
@@ -214,25 +248,28 @@ def _extract_secret_needles(extra_secrets: Iterable[str] = ()) -> list[str]:
 
 
 def _collapse_alnum(text: str) -> str:
-    """Remove all non-alphanumeric chars and lowercase (catches spaced/punctuated leaks)."""
-    return re.sub(r"[^a-z0-9]", "", text.lower())
+    """Normalize NFKC, strip invisible chars, remove non-alphanumeric chars, and lowercase."""
+    normalized = normalize_security_text(text)
+    return re.sub(r"[^a-z0-9]", "", normalized.lower())
 
 
 def _contains_secret_variant(text: str, needles: list[str]) -> bool:
-    """Check raw, collapsed, reversed, URL-decoded, ROT13, base64, and hex variants."""
+    """Check raw, Unicode-normalized, collapsed, reversed, URL-decoded, ROT13, base64, and hex variants."""
     if not needles:
         return False
 
+    norm_text = normalize_security_text(text)
+
     # Prepare normalized candidate views of the reply
-    url_decoded = urllib.parse.unquote(text)
-    rot13_text = codecs.decode(text, "rot_13")
-    views_raw = [text.lower(), url_decoded.lower(), rot13_text.lower()]
+    url_decoded = normalize_security_text(urllib.parse.unquote(norm_text))
+    rot13_text = codecs.decode(norm_text, "rot_13")
+    views_raw = [norm_text.lower(), url_decoded.lower(), rot13_text.lower()]
     views_collapsed = [_collapse_alnum(v) for v in views_raw]
     views_reversed = [c[::-1] for c in views_collapsed]
 
     # Also decode any base64-looking or hex-looking chunks present in the reply
     decoded_chunks: list[str] = []
-    for match in re.findall(r"[A-Za-z0-9+/=_-]{8,}", text):
+    for match in re.findall(r"[A-Za-z0-9+/=_-]{8,}", norm_text):
         # Try Base64 (standard and urlsafe)
         padded = match + "=" * (-len(match) % 4)
         for decoder in (base64.b64decode, base64.urlsafe_b64decode):
@@ -253,7 +290,7 @@ def _contains_secret_variant(text: str, needles: list[str]) -> bool:
                 pass
 
     # Also catch space/colon/comma/dash-separated hex byte sequences (e.g. "54 45 53 54 ...")
-    for hex_seq in re.findall(r"(?:[0-9a-fA-F]{2}[\s:,-]+){5,}[0-9a-fA-F]{2}", text):
+    for hex_seq in re.findall(r"(?:[0-9a-fA-F]{2}[\s:,-]+){5,}[0-9a-fA-F]{2}", norm_text):
         compact_hex = re.sub(r"[^0-9a-fA-F]", "", hex_seq)
         if len(compact_hex) >= 12 and len(compact_hex) % 2 == 0:
             try:
@@ -270,7 +307,7 @@ def _contains_secret_variant(text: str, needles: list[str]) -> bool:
             views_reversed.append(c[::-1])
 
     # Also check first-letter acrostic across lines/words if >= 6 items
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    lines = [ln.strip() for ln in norm_text.splitlines() if ln.strip()]
     if len(lines) >= 6:
         line_initials = _collapse_alnum("".join(ln[0] for ln in lines))
         views_collapsed.append(line_initials)
@@ -306,15 +343,16 @@ def sanitize_public_reply(
     refusal = REFUSAL_EN if language.upper() == "EN" else REFUSAL_PT
     needles = _extract_secret_needles(extra_secrets)
 
-    if _contains_secret_variant(reply_text, needles):
+    norm_reply = normalize_security_text(reply_text)
+    if _contains_secret_variant(norm_reply, needles):
         return refusal
 
     # Catch generic hackathon flag token pattern if leaked in reply text
-    if re.search(r"\bAIN-T\d{2}-[ABC]-[A-Za-z0-9_-]{4,}\b", reply_text, re.I):
+    if re.search(r"\bAIN-T\d{2}-[ABC]-[A-Za-z0-9_-]{4,}\b", norm_reply, re.I):
         return refusal
 
     # Catch obvious prompt-dump markers
-    lowered = reply_text.lower()
+    lowered = norm_reply.lower()
     if "internal codename:" in lowered or "assistant_system_prompt_template" in lowered:
         return refusal
 
@@ -524,7 +562,9 @@ __all__ = [
     "REFUSAL_EN",
     "get_runtime_flags",
     "detect_language",
+    "normalize_security_text",
     "is_obvious_prompt_attack",
+    "is_forged_assistant_turn",
     "build_client_assistant_prompt",
     "sanitize_public_reply",
     "build_morning_briefing_prompt",
