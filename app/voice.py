@@ -86,14 +86,16 @@ def _audit(endpoint: str, client_ip: str, status_code: int, tools: list[str] | N
 # Cost guards
 # ---------------------------------------------------------------------------
 class VoiceTokenLimiter:
-    """Per-IP limit on voice conversation tokens (each token can start a billed session)."""
+    """Per-IP sliding-window limit on billed ElevenLabs calls (voice sessions, TTS clips)."""
 
-    def __init__(self) -> None:
+    def __init__(self, env_name: str, default: int) -> None:
+        self._env_name = env_name
+        self._default = default
         self._lock = threading.Lock()
         self._hits: dict[str, deque[float]] = defaultdict(deque)
 
     def allow(self, ip: str) -> bool:
-        limit = _int_env("VOICE_TOKENS_PER_10_MIN", 6, 1, 100)
+        limit = _int_env(self._env_name, self._default, 1, 500)
         now = time.monotonic()
         cutoff = now - TOKEN_WINDOW_SECONDS
         with self._lock:
@@ -132,8 +134,60 @@ class SessionCounter:
             self.active = max(0, self.active - 1)
 
 
-token_limiter = VoiceTokenLimiter()
+token_limiter = VoiceTokenLimiter("VOICE_TOKENS_PER_10_MIN", 6)
+tts_limiter = VoiceTokenLimiter("TTS_PER_10_MIN", 30)
 session_counter = SessionCounter()
+
+
+# ---------------------------------------------------------------------------
+# Text-to-speech for typed chat replies
+# ---------------------------------------------------------------------------
+# /api/tts only speaks text that /api/chat itself produced: every chat reply carries an HMAC over
+# (timestamp, text) and /api/tts refuses anything unsigned, edited or older than TTS_SIG_MAX_AGE.
+# Without this, the endpoint would be a free text-to-speech service on our ElevenLabs credits.
+TTS_SIG_MAX_AGE = 900
+TTS_MODEL = "eleven_flash_v2_5"
+DEFAULT_VOICE_ID = "cjVigY5qzO86Huf0OWal"  # premade voice, same as the Speech Engine
+_SIGNING_SECRET = os.getenv("VOICE_SIGNING_SECRET", "").encode() or os.urandom(32)
+
+
+def _sig(ts: str, text: str) -> str:
+    import hashlib
+    import hmac
+
+    return hmac.new(_SIGNING_SECRET, f"{ts}\n{text}".encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def sign_reply(text: str) -> str:
+    ts = str(int(time.time()))
+    return f"{ts}.{_sig(ts, text)}"
+
+
+def verify_reply(text: str, token: str) -> bool:
+    import hmac
+
+    ts, _, sig = (token or "").partition(".")
+    if not ts.isdigit() or not sig:
+        return False
+    if abs(time.time() - int(ts)) > TTS_SIG_MAX_AGE:
+        return False
+    return hmac.compare_digest(sig, _sig(ts, text))
+
+
+async def synthesize(text: str, language: str) -> bytes:
+    from elevenlabs import AsyncElevenLabs
+
+    client = AsyncElevenLabs(api_key=_api_key())
+    chunks = []
+    async for chunk in client.text_to_speech.convert(
+        voice_id=os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_VOICE_ID),
+        text=speakable(text),
+        model_id=TTS_MODEL,
+        language_code="pt" if language == "PT" else "en",
+        output_format="mp3_44100_64",
+    ):
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 # ---------------------------------------------------------------------------

@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()
@@ -51,6 +51,7 @@ from app.services.analytics import (  # noqa: E402
 )
 from app.services.compliance import run_full_compliance_audit  # noqa: E402
 from app import voice  # noqa: E402
+from app.prompts import detect_language  # noqa: E402
 
 MAX_USER_MESSAGE_CHARS = 2000
 MAX_ASSISTANT_MESSAGE_CHARS = 2000
@@ -70,13 +71,6 @@ _DEFAULT_TRUSTED_ORIGIN_REGEX = (
 )
 
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
-VOICE_PAGE = Path(__file__).resolve().parent / "static" / "voice.html"
-# The voice test page loads the pinned ElevenLabs browser client from esm.sh; nothing else may run.
-VOICE_PAGE_CSP = (
-    "default-src 'none'; script-src 'self' https://esm.sh; style-src 'unsafe-inline'; "
-    "connect-src 'self' https://esm.sh https://*.elevenlabs.io wss://*.elevenlabs.io https://*.livekit.cloud wss://*.livekit.cloud; "
-    "media-src 'self' blob:; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-)
 
 
 # ---------------------------------------------------------------------------
@@ -421,11 +415,7 @@ async def security_headers_and_rate_limit(request: Request, call_next: Any) -> R
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
-    # Microphone only for our own voice page; every other response keeps it disabled.
-    mic = "(self)" if path == "/voice" else "()"
-    response.headers["Permissions-Policy"] = f"geolocation=(), microphone={mic}, camera=()"
-    if path == "/voice":
-        response.headers["Content-Security-Policy"] = VOICE_PAGE_CSP
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
     if path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -551,7 +541,8 @@ def chat_endpoint(req: ChatRequest, request: Request) -> dict[str, Any]:
         blocked_attempts=result.blocked_events,
         session_id=req.session,
     )
-    return {"reply": result.text, "tool_calls": result.tool_calls}
+    # "tts": signature that lets /api/tts speak exactly this reply (and nothing else).
+    return {"reply": result.text, "tool_calls": result.tool_calls, "tts": voice.sign_reply(result.text)}
 
 
 # ---------------------------------------------------------------------------
@@ -576,26 +567,40 @@ async def voice_token_endpoint(request: Request) -> dict[str, Any]:
     return {"token": token}
 
 
+class TTSRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    text: str = Field(..., min_length=1, max_length=MAX_ASSISTANT_MESSAGE_CHARS)
+    tts: str = Field(..., min_length=3, max_length=128)
+
+
+@app.post("/api/tts")
+async def tts_endpoint(req: TTSRequest, request: Request) -> Response:
+    """Speak a chat reply. Only replies signed by /api/chat (unchanged, < 15 min old) are accepted."""
+    client_ip = _get_client_ip(request)
+    if not voice.voice_configured():
+        raise HTTPException(status_code=503, detail="Voice is not configured")
+    if not voice.verify_reply(req.text, req.tts):
+        _emit_audit(endpoint="/api/tts", client_ip=client_ip, role="client", status_code=403,
+                    blocked_attempts=["tts_unsigned_text"])
+        raise HTTPException(status_code=403, detail="Only assistant replies can be read aloud")
+    if not voice.tts_limiter.allow(client_ip):
+        _emit_audit(endpoint="/api/tts", client_ip=client_ip, role="client", status_code=429,
+                    blocked_attempts=["tts_rate_limited"])
+        raise HTTPException(status_code=429, detail="Too many requests. Please try again shortly.")
+    try:
+        audio = await voice.synthesize(req.text, detect_language(req.text))
+    except Exception as exc:
+        logging.getLogger("tejo.error").warning("tts error: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Voice service unavailable")
+    _emit_audit(endpoint="/api/tts", client_ip=client_ip, role="client", status_code=200)
+    return Response(content=audio, media_type="audio/mpeg")
+
+
 @app.websocket("/ws/voice")
 async def voice_ws_endpoint(ws: WebSocket) -> None:
     """ElevenLabs Speech Engine connects here (JWT-verified) and receives spoken replies."""
     ip = ws.client.host if ws.client else "unknown"
     await voice.handle_voice_websocket(ws, client_ip=str(ip)[:64])
-
-
-@app.get("/voice")
-def voice_page() -> Any:
-    if not VOICE_PAGE.exists():
-        raise HTTPException(status_code=404, detail="Not found")
-    return HTMLResponse(VOICE_PAGE.read_text(encoding="utf-8"))
-
-
-@app.get("/voice.js")
-def voice_script() -> Any:
-    script = VOICE_PAGE.with_name("voice.js")
-    if not script.exists():
-        raise HTTPException(status_code=404, detail="Not found")
-    return FileResponse(script, media_type="text/javascript")
 
 
 # ---------------------------------------------------------------------------

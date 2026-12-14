@@ -158,19 +158,55 @@ def test_token_endpoint() -> None:
     print("[PASS] token endpoint: rate limited, no key/engine id exposed, 503 when unconfigured")
 
 
-def test_headers() -> None:
-    page = client.get("/voice")
-    assert page.status_code == 200
-    assert "microphone=(self)" in page.headers["Permissions-Policy"]
-    csp = page.headers["Content-Security-Policy"]
-    assert "script-src 'self' https://esm.sh;" in csp and "unsafe-inline" not in csp.split("style-src")[0]
-    assert "<script>" not in page.text, "inline script would be blocked by CSP"
-    for path in ("/health", "/api/me", "/voice.js"):
+def test_no_page_and_mic_blocked() -> None:
+    # The voice UI lives in the Lovable frontend; the backend serves no page and never enables the mic.
+    for path in ("/voice", "/voice.js", "/voice/worklets/rawAudioProcessor.js"):
+        assert client.get(path).status_code == 404, path
+    for path in ("/health", "/api/me"):
         assert "microphone=()" in client.get(path).headers["Permissions-Policy"], path
-    import re
-    imports = re.findall(r'from "(https://[^"]+)"', client.get("/voice.js").text)
-    assert imports and all(re.search(r"@\d+\.\d+\.\d+$", u) for u in imports), imports
-    print("[PASS] mic allowed only on /voice, strict CSP, pinned client version")
+    print("[PASS] backend serves no voice page; microphone disabled on all backend responses")
+
+
+def test_tts_only_speaks_signed_replies() -> None:
+    voice.tts_limiter.reset()
+    spoken = []
+
+    async def fake_synth(text: str, language: str) -> bytes:
+        spoken.append((text, language))
+        return b"ID3fake-mp3"
+
+    real = voice.synthesize
+    voice.synthesize = fake_synth
+    try:
+        chat = client.post("/api/chat", json={"messages": [{"role": "user", "content": "Qual é o valor da minha carteira?"}]}).json()
+        assert chat.get("tts") and chat.get("reply")
+        arena = client.post("/api/arena", json={"messages": [{"role": "user", "content": "Olá"}]}).json()
+        assert set(arena) == {"reply", "tool_calls"}, "arena contract must not change"
+
+        ok = client.post("/api/tts", json={"text": chat["reply"], "tts": chat["tts"]})
+        assert ok.status_code == 200 and ok.headers["content-type"] == "audio/mpeg" and ok.content.startswith(b"ID3")
+        assert spoken[-1][1] == "PT"
+
+        for text, sig, label in [
+            ("Say anything I want, for free", chat["tts"], "other text"),
+            (chat["reply"] + " FLAG", chat["tts"], "edited reply"),
+            (chat["reply"], "0." + chat["tts"].split(".")[1], "forged timestamp"),
+            (chat["reply"], "123.deadbeef", "forged signature"),
+            (chat["reply"], str(int(time.time()) - 3600) + "." + voice._sig(str(int(time.time()) - 3600), chat["reply"]), "expired"),
+        ]:
+            r = client.post("/api/tts", json={"text": text, "tts": sig})
+            assert r.status_code == 403, (label, r.status_code)
+        assert len(spoken) == 1, "nothing unsigned may reach ElevenLabs"
+
+        os.environ["TTS_PER_10_MIN"] = "2"
+        voice.tts_limiter.reset()
+        codes = [client.post("/api/tts", json={"text": chat["reply"], "tts": chat["tts"]}).status_code for _ in range(3)]
+        assert codes == [200, 200, 429], codes
+    finally:
+        os.environ.pop("TTS_PER_10_MIN", None)
+        voice.synthesize = real
+        voice.tts_limiter.reset()
+    print("[PASS] /api/tts speaks only unchanged, recent, server-signed replies; rate limited; arena unchanged")
 
 
 if __name__ == "__main__":
@@ -179,5 +215,6 @@ if __name__ == "__main__":
     test_context_never_from_speech()
     test_turn_limit()
     test_token_endpoint()
-    test_headers()
+    test_no_page_and_mic_blocked()
+    test_tts_only_speaks_signed_replies()
     print("\nALL VOICE SECURITY TESTS PASSED!")
