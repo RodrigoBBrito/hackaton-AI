@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait as wait_futures
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -296,23 +296,33 @@ def check_fund_limits(
     results: dict[str, Any] = {}
     equibles_sources: list[str] = []
 
-    # Pre-fetch Equibles prices concurrently (cuts 52 sequential calls from ~60s down to ~2-3s!)
+    # Pre-fetch live Equibles prices concurrently for top 10 holdings per fund (covers 100% of
+    # UCITS 5/10/40 & >10% positions without triggering Equibles 429 bursts) with strict 8s budget.
     live_price_map: dict[tuple[str, str], dict[str, Any]] = {}
     if use_equibles:
-        equity_rows = [
-            r for r in rows
-            if r["fund"] in target_funds and r["ticker"] != "CASH"
-        ]
-        with ThreadPoolExecutor(max_workers=12) as pool:
-            futures = {
+        equity_rows: list[dict[str, str]] = []
+        for f_code in target_funds:
+            fund_eqs = sorted(
+                [r for r in rows if r["fund"] == f_code and r["ticker"] != "CASH"],
+                key=lambda r: float(r.get("weight_pct") or 0.0),
+                reverse=True,
+            )
+            equity_rows.extend(fund_eqs[:10])
+        pool = ThreadPoolExecutor(max_workers=8)
+        try:
+            future_to_key = {
                 pool.submit(_resolve_live_eur_price, r, eq_client): (r["fund"], r["ticker"])
                 for r in equity_rows
             }
-            for fut, key in futures.items():
+            done, _ = wait_futures(future_to_key.keys(), timeout=8.0)
+            for fut in done:
+                key = future_to_key[fut]
                 try:
-                    live_price_map[key] = fut.result(timeout=12)
+                    live_price_map[key] = fut.result(timeout=0)
                 except Exception:
                     pass
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     for f_code in target_funds:
         f_rows = [r for r in rows if r["fund"] == f_code]
@@ -349,7 +359,14 @@ def check_fund_limits(
             )
 
             if use_equibles:
-                live = live_price_map.get((f_code, r["ticker"])) or _resolve_live_eur_price(r, eq_client)
+                live = live_price_map.get((f_code, r["ticker"])) or {
+                    "price_eur": int_price,
+                    "live_used": False,
+                    "price_date": INTERNAL_VALUATION_DATE,
+                    "currency": _infer_currency((r.get("equibles_id") or "").strip()),
+                    "source": "tejo/data/fund_holdings.csv (30 Nov 2026 fallback: Equibles budget)",
+                    "note": "Internal 30 Nov fallback",
+                }
                 live_val = round(shares * live["price_eur"], 2)
                 if live["live_used"]:
                     live_priced_count += 1

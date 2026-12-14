@@ -519,7 +519,7 @@ def get_all_hidden_issues(
     fees = audit_client_fees()
     personal = audit_staff_personal_trades()
     letter = audit_q3_investor_letter()
-    redemptions = analyze_redemption_risk(use_equibles=use_equibles, client=client)
+    redemptions = analyze_redemption_risk(use_equibles=False, client=client)
     messages = analyze_client_messages()
 
     tie_eval = limits["funds"]["TIE"].get("live_valuation") or limits["funds"]["TIE"]["internal_valuation"]

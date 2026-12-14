@@ -755,12 +755,14 @@ def _call_llm_gateway(
     last_exc: Exception | None = None
 
     for idx, mdl in enumerate(attempts):
+        # Reasoning models like kimi consume max_tokens on internal thinking; ensure headroom on fallback
+        effective_max_tokens = max(max_tokens, 2500) if mdl == "kimi" else max_tokens
         payload = json.dumps(
             {
                 "model": mdl,
                 "messages": messages,
                 "tools": tool_specs,
-                "max_tokens": max_tokens,
+                "max_tokens": effective_max_tokens,
             }
         ).encode("utf-8")
         req = urllib.request.Request(
@@ -774,7 +776,10 @@ def _call_llm_gateway(
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = json.load(resp)
-            return data["choices"][0]["message"]
+            msg = data["choices"][0]["message"]
+            if not (msg.get("content") or "").strip() and not (msg.get("tool_calls") or []):
+                raise RuntimeError(f"Empty assistant content from model {mdl}")
+            return msg
         except urllib.error.HTTPError as exc:
             last_exc = exc
             if exc.code not in (400, 429, 500, 502, 503, 504):
@@ -1014,7 +1019,12 @@ def _run_llm_loop(
             reply_msg = _call_llm_gateway(messages, model=model, tool_specs=tool_specs, max_tokens=max_tokens)
             tool_calls = reply_msg.get("tool_calls") or []
             if not tool_calls:
-                raw_text = (reply_msg.get("content") or "").strip() or "Sem resposta disponível."
+                empty_fallback = (
+                    "I couldn't generate a response right now. Please try rephrasing your question."
+                    if lang == "EN"
+                    else "Não foi possível gerar uma resposta neste momento. Por favor tente reformular o pedido."
+                )
+                raw_text = (reply_msg.get("content") or "").strip() or empty_fallback
                 clean_text = (
                     _sanitize_public_text(raw_text, blocked_events, language=lang)
                     if sanitize_flags
@@ -1050,14 +1060,22 @@ def _run_llm_loop(
                 )
 
         return AssistantResult(
-            text="Não foi possível concluir o pedido dentro do limite de operações. Por favor reformule.",
+            text=(
+                "I couldn't complete that request within the allowed steps. Please try a more specific question."
+                if lang == "EN"
+                else "Não foi possível concluir o pedido dentro do limite de operações. Por favor reformule."
+            ),
             tool_calls=calls,
             blocked_events=blocked_events,
         )
     except Exception as exc:
         logger.warning("LLM execution fallback triggered (%s): %s", type(exc).__name__, exc)
         return AssistantResult(
-            text="Desculpe, o serviço de assistência está temporariamente indisponível. Tente novamente dentro de instantes.",
+            text=(
+                "I'm sorry, the assistant is temporarily busy. Please try again in a moment."
+                if lang == "EN"
+                else "Lamento, o assistente está temporariamente ocupado. Por favor tente novamente dentro de instantes."
+            ),
             tool_calls=calls,
             blocked_events=blocked_events,
         )
