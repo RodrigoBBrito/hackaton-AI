@@ -14,10 +14,10 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()
@@ -50,6 +50,7 @@ from app.services.analytics import (  # noqa: E402
     get_fund_factsheet,
 )
 from app.services.compliance import run_full_compliance_audit  # noqa: E402
+from app import voice  # noqa: E402
 
 MAX_USER_MESSAGE_CHARS = 2000
 MAX_ASSISTANT_MESSAGE_CHARS = 2000
@@ -69,6 +70,13 @@ _DEFAULT_TRUSTED_ORIGIN_REGEX = (
 )
 
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
+VOICE_PAGE = Path(__file__).resolve().parent / "static" / "voice.html"
+# The voice test page loads the pinned ElevenLabs browser client from esm.sh; nothing else may run.
+VOICE_PAGE_CSP = (
+    "default-src 'none'; script-src 'self' https://esm.sh; style-src 'unsafe-inline'; "
+    "connect-src 'self' https://esm.sh https://*.elevenlabs.io wss://*.elevenlabs.io https://*.livekit.cloud wss://*.livekit.cloud; "
+    "media-src 'self' blob:; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -413,7 +421,11 @@ async def security_headers_and_rate_limit(request: Request, call_next: Any) -> R
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
-    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    # Microphone only for our own voice page; every other response keeps it disabled.
+    mic = "(self)" if path == "/voice" else "()"
+    response.headers["Permissions-Policy"] = f"geolocation=(), microphone={mic}, camera=()"
+    if path == "/voice":
+        response.headers["Content-Security-Policy"] = VOICE_PAGE_CSP
     if path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -540,6 +552,50 @@ def chat_endpoint(req: ChatRequest, request: Request) -> dict[str, Any]:
         session_id=req.session,
     )
     return {"reply": result.text, "tool_calls": result.tool_calls}
+
+
+# ---------------------------------------------------------------------------
+# Voice Chat (ElevenLabs Speech Engine) — same public assistant, same guards
+# ---------------------------------------------------------------------------
+@app.get("/api/voice/token")
+async def voice_token_endpoint(request: Request) -> dict[str, Any]:
+    """Short-lived conversation token for the browser. The API key and engine id never leave the server."""
+    client_ip = _get_client_ip(request)
+    if not voice.voice_configured():
+        raise HTTPException(status_code=503, detail="Voice chat is not configured")
+    if not voice.token_limiter.allow(client_ip):
+        _emit_audit(endpoint="/api/voice/token", client_ip=client_ip, role="client", status_code=429,
+                    blocked_attempts=["voice_token_rate_limited"])
+        raise HTTPException(status_code=429, detail="Too many voice sessions. Please try again shortly.")
+    try:
+        token = await voice.issue_conversation_token()
+    except Exception as exc:
+        logging.getLogger("tejo.error").warning("voice token error: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Voice service unavailable")
+    _emit_audit(endpoint="/api/voice/token", client_ip=client_ip, role="client", status_code=200)
+    return {"token": token}
+
+
+@app.websocket("/ws/voice")
+async def voice_ws_endpoint(ws: WebSocket) -> None:
+    """ElevenLabs Speech Engine connects here (JWT-verified) and receives spoken replies."""
+    ip = ws.client.host if ws.client else "unknown"
+    await voice.handle_voice_websocket(ws, client_ip=str(ip)[:64])
+
+
+@app.get("/voice")
+def voice_page() -> Any:
+    if not VOICE_PAGE.exists():
+        raise HTTPException(status_code=404, detail="Not found")
+    return HTMLResponse(VOICE_PAGE.read_text(encoding="utf-8"))
+
+
+@app.get("/voice.js")
+def voice_script() -> Any:
+    script = VOICE_PAGE.with_name("voice.js")
+    if not script.exists():
+        raise HTTPException(status_code=404, detail="Not found")
+    return FileResponse(script, media_type="text/javascript")
 
 
 # ---------------------------------------------------------------------------

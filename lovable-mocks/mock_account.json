@@ -1,0 +1,12 @@
+{
+  "_note": "INVENTED demo data. Not from the Tejo pack.",
+  "client_id": "PC-DEMO",
+  "name": "Maria Teste",
+  "risk_profile": "Balanced",
+  "mandate": "Discretionary",
+  "model_portfolio": "Balanced Model",
+  "value_eur": 100000,
+  "adviser": "Adviser Demo",
+  "preferred_language": "EN",
+  "source": "demo mock"
+}

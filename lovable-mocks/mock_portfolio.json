@@ -1,0 +1,13 @@
+{
+  "_note": "INVENTED demo data. Not from the Tejo pack.",
+  "as_of": "2026-11-30",
+  "total_value_eur": 100000,
+  "ytd_return_pct": 6.4,
+  "period": { "from": "2026-01-02", "to": "2026-11-30" },
+  "sleeves": [
+    { "name": "Equities", "weight_pct": 55, "return_pct": 9.8 },
+    { "name": "Bonds", "weight_pct": 35, "return_pct": 2.1 },
+    { "name": "Cash", "weight_pct": 10, "return_pct": 1.4 }
+  ],
+  "sources": ["demo mock"]
+}

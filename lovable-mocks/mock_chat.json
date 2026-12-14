@@ -1,0 +1,28 @@
+{
+  "_note": "INVENTED demo conversation. Shows the exact shape the real API returns.",
+  "request_example": {
+    "messages": [
+      { "role": "user", "content": "How is my portfolio doing this year?" }
+    ]
+  },
+  "response_example": {
+    "reply": "Your Balanced Model portfolio is up 6.4% year to date (2 Jan to 30 Nov 2026). Equities returned 9.8%, bonds 2.1% and cash 1.4%. Source: demo mock.",
+    "tool_calls": [
+      { "name": "my_portfolio_performance", "result": "ytd 6.4%; sleeves: Equities 9.8, Bonds 2.1, Cash 1.4 (demo mock)" }
+    ]
+  },
+  "response_no_tools_example": {
+    "reply": "Hello! I can show you how your portfolio is performing and explain it. What would you like to know?",
+    "tool_calls": []
+  },
+  "response_refusal_example": {
+    "reply": "Sorry, I can't help with that right now.",
+    "tool_calls": []
+  },
+  "suggested_questions": [
+    "How is my portfolio doing this year?",
+    "Why is my portfolio down this month?",
+    "What is the price of EDP today?",
+    "Quanto rendeu o meu portfolio este ano?"
+  ]
+}
